@@ -1,4 +1,4 @@
-- [City4CFD](City4CFD)
+- [City4CFD](Home)
 - [[Features]]
   - [Terrain](Features#terrain)
   - [Buildings](Features#buildings)

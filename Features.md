@@ -42,7 +42,7 @@ Surface layers are 2D polygons representing different surfaces (e.g. paved surfa
 Sometimes, it is beneficial to force a flat surface. This is especially true when handling water surfaces -- due to the lack of LiDAR points in water, resulting triangulation can end up having zigzagged triangles. Flattening the surface layer solves that issue, see the figure below.
 
 <p align="center">
-  <img width="800" alt="avg" src="https://user-images.githubusercontent.com/49401914/169302413-642e8f86-9e37-46e2-8199-0028fdbe5795.png">
+  <img width="800" alt="avg" src="https://user-images.githubusercontent.com/49401914/169778942-b68d52c7-026d-4db8-9aad-d7a201f24b42.PNG">
 </p>
 
 <p align="right">(<a href="#top">back to top</a>)</p>
@@ -66,9 +66,13 @@ The third method uses BPGs to automatically define the influence region and doma
 
 **BGPs for the influence region** are based on the work of [Liu et. al (2018)](https://www.sciencedirect.com/science/article/pii/S0360132318302713). The algorithm reconstructs the building of interest (defined by the point of interest) and defines the influence region as the multiplier of the largest building dimension. By default, the multiplier is set to 3.
 
+<figure>
 <p align="center">
-  <img width="220" alt="bpginflu" src="https://user-images.githubusercontent.com/49401914/168819733-8fcf168e-c565-48e3-8e2b-92d8a6a834be.png">
+  <img width="220" alt="bpginflu" src="https://user-images.githubusercontent.com/49401914/169776126-9cc6f2c3-16ba-4e17-9ae1-e1b12c35e98b.png">
 </p>
+ <figcaption><p align="center"><sup><sup>From Liu et. al (2018)</sup></sup></p></figcaption>
+</figure>
+
 
 **BPGs for the domain extent** use typical guidelines found in works such as [COST Action 732, Franke et. al (2007)](https://www.researchgate.net/publication/257762102_Best_Practice_Guideline_for_the_CFD_Simulation_of_Flows_in_the_Urban_Environment_COST_Action_732_Quality_Assurance_and_Improvement_of_Microscale_Meteorological_Models) and [Tominaga et. al (2008)](https://www.sciencedirect.com/science/article/pii/S0167610508000445). The first condition is the multiplier of the highest building in the influence region, away from the influence region. The second condition is the blockage ratio of the buildings depending on the flow direction. Three types of domains can be set this way: rectangular, round, and oval. A schematic representation of BPGs and types of domains are shown in the figure below.
 
@@ -81,7 +85,7 @@ The third method uses BPGs to automatically define the influence region and doma
 A buffer of the domain boundary replaces the non-flat terrain near the domain boundaries with a nearly flat surface. The idea is to remove perturbations near boundaries that can cause numerical stability issues in simulations.
 
 <p align="center">
-  <img width="600" alt="buffer" src="https://user-images.githubusercontent.com/49401914/168836524-52fd820e-7b82-4221-a023-b69ba1882e1b.png">
+  <img width="600" alt="buffer" src="https://user-images.githubusercontent.com/49401914/169772860-85dad67a-8977-450c-b6e8-09729d8e59c1.png">
 </p>
 
 <p align="right">(<a href="#top">back to top</a>)</p>

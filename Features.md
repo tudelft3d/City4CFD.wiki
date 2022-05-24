@@ -80,6 +80,10 @@ The third method uses BPGs to automatically define the influence region and doma
   <img src="https://user-images.githubusercontent.com/49401914/167819294-510bb990-74cd-4a70-be0a-98d3850e1701.PNG" width=60%>
 </p>
 
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/49401914/169988475-dd34fdbc-26e9-4b29-b89e-5603b3f16905.png" width=80%>
+</p>
+
 ### Domain buffer
 
 A buffer of the domain boundary replaces the non-flat terrain near the domain boundaries with a nearly flat surface. The idea is to remove perturbations near boundaries that can cause numerical stability issues in simulations.

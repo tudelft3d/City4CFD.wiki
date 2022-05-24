@@ -5,3 +5,7 @@
   - [Surface layers](Features#surface-layers)
   - [Influence region and domain boundaries](Features#influence-region-and-domain-boundaries)
 - [Configuration File](Configuration-File)
+- [Input Data](Input-Data)
+  - [Polygons](Polygons)
+  - [Point clouds](Point-clouds)
+  - [Where to find input data?](Where-to-find-input-data%3F)

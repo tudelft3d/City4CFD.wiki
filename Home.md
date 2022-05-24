@@ -9,10 +9,14 @@ In this documentation, you can find information on how the reconstruction is han
 This software is developed by the [3D geoinformation group](https://3d.bk.tudelft.nl/) at the Delft University of Technology.
 
 
-- [City4CFD](City4CFD)
+- [City4CFD](Home)
 - [[Features]]
   - [Terrain](Features#terrain)
   - [Buildings](Features#buildings)
   - [Surface layers](Features#surface-layers)
   - [Influence region and domain boundaries](Features#influence-region-and-domain-boundaries)
 - [Configuration File](Configuration-File)
+- [Input Data](Input-Data)
+  - [Polygons](Polygons)
+  - [Point clouds](Point-clouds)
+  - [Where to find input data?](Where-to-find-input-data%3F)

@@ -1,0 +1,18 @@
+In case you would like to start with City4CFD but are unfamiliar with the input data, we list below some options that can serve as a starting point.
+
+## Polygons
+
+Building footprints are available at many locations, usually created by national mapping/cadastral agencies or voluntary geoinformation. Here you can find information on freely available data:
+- Urban Analytics Lab at NUS keeps track of [open government data on buildings](https://ual.sg/project/ogbd/).
+- [OpenStreetMap](https://www.openstreetmap.org/#map=7/52.154/5.295) - Voluntary geoinformation, contains many buildings and other polygons/surfaces.
+- [Microsoft's building footprint database](https://github.com/microsoft/GlobalMLBuildingFootprints) - Microsoft released (and maintains) a large database of building footprints all around the world. The link above also contains references to other releases by Microsoft.
+
+Please note that there are also data that are not freely available. Data quantity and quality vary from one part of the world to another and we suggest you also do the research yourself.
+
+## Point clouds
+
+Point clouds are less common than polygons. Some countries have released national datasets: [Wiki page national datasets](https://en.wikipedia.org/wiki/National_lidar_dataset).
+
+If you have footprints with height/number of floors attribute and you just want to reconstruct the terrain, you can obtain a digital terrain model (DTM) and convert it to a point cloud with QGIS. Freely available DTM datasets include:
+ - [Shuttle Radar Topography Mission (SRTM)](https://gisgeography.com/srtm-shuttle-radar-topography-mission/) - a global DTM model
+ - [EU-DEM](https://www.eea.europa.eu/data-and-maps/data/copernicus-land-monitoring-service-eu-dem) - a DTM of EEA members and cooperating countries 

@@ -59,6 +59,7 @@ This section of the documentation provides a walkthrough of the configuration fi
   <a href="#terrain-and-building-reconstruction">//- Terrain and building reconstruction</a> 
   "terrain_thinning": 90,             // Optional - percentage of randomly removed terrain points
   "smooth_terrain":   true,           // Optional - smoothing flag
+  "flat_terrain":     false,          // Optional - make terrain flat
 
   "lod": "1.2",
   "building_percentile": 90,
@@ -221,6 +222,7 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 ```
   "terrain_thinning": 90,             // Optional - percentage of randomly removed terrain points
   "smooth_terrain":   true,           // Optional - smoothing flag
+  "flat_terrain":     false,          // Optional - make terrain flat
 
   "lod": "1.2",
   "building_percentile": 90,
@@ -230,7 +232,9 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 
 **terrain_thinning**: Percentage of randomly removed points from the point cloud [*optional*]
 
-**terrain_smoothing**: *default*: false; Gaussian smoothing of terrain points
+**smooth_terrain**: *default*: false; Gaussian smoothing of terrain points
+
+**flat_terrain**:  *default*: false; Make terrain flat at height 0
 
 **lod**: Level-of-detail of buildings. For now, only 1.2 is possible
 

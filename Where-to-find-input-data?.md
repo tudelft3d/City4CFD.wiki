@@ -15,5 +15,5 @@ Point clouds are less common than polygons. Some countries have released nationa
 
 If you have footprints with height/number of floors attribute and you just want to reconstruct the terrain, you can obtain a digital elevation model (DEM) and convert it to a point cloud with QGIS. Freely available DEM datasets include:
  - [Copernicus DEM](https://spacedata.copernicus.eu/web/cscda/dataset-details?articleId=394198) - 10m/30m/90m resolution, depending on the region; most of the Earth covered
- - [Shuttle Radar Topography Mission (SRTM)](https://gisgeography.com/srtm-shuttle-radar-topography-mission/) - a global DTM model
+ - [Shuttle Radar Topography Mission (SRTM)](https://gisgeography.com/srtm-shuttle-radar-topography-mission/) - 30m/90m resolution, depeding on the region; most of the Earth covered
  - [EU-DEM](https://www.eea.europa.eu/data-and-maps/data/copernicus-land-monitoring-service-eu-dem) - a DTM of EEA members and cooperating countries 

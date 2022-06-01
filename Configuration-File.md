@@ -1,6 +1,6 @@
 The configuration file is in JSON format. It is a necessary input and it is validated against a schema.
 
-Examples of configuration files are in https://github.com/tudelft3d/City4CFD/tree/main/examples/TUDCampus
+A few examples of configuration files are in the [demo folder](https://github.com/tudelft3d/City4CFD/tree/main/examples/TUDCampus).
 
 This section of the documentation provides a walkthrough of the configuration file and available options for the reconstruction. An example of the configuration file containing all options is as follows:
 

@@ -5,7 +5,8 @@ This page explains the basic functionalities of City4CFD. Conceptually, features
   - Influence region and domain boundaries
 
 ## Terrain
-Terrain is generated from a point cloud (PLY or XZY format) as a triangulated irregular network (TIN).
+Terrain is generated from a point cloud (PLY or XYZ format) as a triangulated irregular network (TIN). 
+(we plan to add LAS/LAZ support soon)
 
 Terrain can be smoothed using the Gaussian smoothing filter.
 
@@ -17,11 +18,11 @@ By not including the point cloud, the terrain will be approximated as a flat sur
 Buildings can be created in different ways:
   - Reconstruction using the combination of 2D polygons and a point cloud
   - Reconstruction using 2D polygons containing height or number of floors attributes
-  - Importing existing buildings
+  - Importing existing 3D building models
 
 Different methods can be combined.
 
-For now, building reconstruction can be done in LoD1.2 ([click here](https://3d.bk.tudelft.nl/lod/) for more information on LoDs). You can choose which percentile of building points is defined as a building height, as seen in the figure below.
+For now, building reconstruction can be done in LoD1.2 ([more information on LoDs](https://3d.bk.tudelft.nl/lod/)). You can choose which percentile of building points is defined as a building height, as seen in the figure below.
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/49401914/166749586-b5e44a44-ddd1-4af5-9aff-86cb8bda9443.png" width=30%>
@@ -33,7 +34,7 @@ Buildings are seamlessly integrated into the terrain, leaving no gaps at their i
 
 ## Surface layers
 
-Surface layers are 2D polygons representing different surfaces (e.g. paved surfaces, water, low vegetation) that can be used to impose roughness values. They are imprinted into terrain and can be extracted as separate surfaces. They do not overlap with each other and their integration to terrain is also seamless.
+Surface layers are 2D polygons representing different surfaces (e.g. paved surfaces, water, low vegetation) that can be used to impose roughness values. They are imprinted into terrain and can be extracted as separate surfaces. They do not overlap with each other and their integration to the terrain is also seamless.
 
 <p align="center">
   <img width="800" alt="avg" src="https://user-images.githubusercontent.com/49401914/169308355-9039b987-9f8e-4f00-998a-068022215ff6.png">

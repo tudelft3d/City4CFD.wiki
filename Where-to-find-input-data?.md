@@ -1,8 +1,8 @@
-In case you would like to start with City4CFD but are unfamiliar with the input data, we list below some options that can serve as a starting point.
+In case you would like to use City4CFD but are unfamiliar with the input data, we list below some options that can serve as a starting point.
 
 ## Polygons
 
-Building footprints are available at many locations, usually created by national mapping/cadastral agencies or voluntary geoinformation. Here you can find information on freely available data:
+Building footprints are available for many locations, usually created by national mapping/cadastral agencies or voluntary geoinformation. Here you can find information on freely available data:
 - Urban Analytics Lab at NUS keeps track of [open government data on buildings](https://ual.sg/project/ogbd/).
 - [OpenStreetMap](https://www.openstreetmap.org/#map=7/52.154/5.295) - Voluntary geoinformation, contains many buildings and other polygons/surfaces.
 - [Microsoft's building footprint database](https://github.com/microsoft/GlobalMLBuildingFootprints) - Microsoft released (and maintains) a large database of building footprints all around the world. The link above also contains references to other releases by Microsoft.

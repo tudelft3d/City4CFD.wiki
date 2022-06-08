@@ -6,7 +6,7 @@ Our aim is to address this issue with a purpose-built software, which we called 
 
 In this documentation, you can find information on how the reconstruction is handled, as well as the information on the preparation of input data and the walkthrough of reconstruction parameters.
 
-This software is developed by the [3D geoinformation group](https://3d.bk.tudelft.nl/) at the Delft University of Technology.
+This software is developed by the [3D Geoinformation Research Group](https://3d.bk.tudelft.nl/) at the Delft University of Technology.
 
 
 - [City4CFD](Home)

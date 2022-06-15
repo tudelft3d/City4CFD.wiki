@@ -31,7 +31,7 @@ This section of the documentation provides a walkthrough of the configuration fi
       "type": "SurfaceLayer",
       "path": "polygons/Water.geojson",
       "layer_name": "Water",
-      "average_surface":    true,            // Optional - set all points of the surface layer to the same height
+      "flatten_surface":    true,            // Optional - set all points of the surface layer to the same height
       "surface_percentile": 30               // Percentile of all points of the surface layer to set the height to, required if average_surface is true
     }
   ],

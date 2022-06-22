@@ -32,7 +32,7 @@ This section of the documentation provides a walkthrough of the configuration fi
       "path": "polygons/Water.geojson",
       "layer_name": "Water",
       "flatten_surface":    true,            // Optional - set all points of the surface layer to the same height
-      "surface_percentile": 30               // Percentile of all points of the surface layer to set the height to, required if average_surface is true
+      "surface_percentile": 30               // Percentile of all points of the surface layer to set the height to, required if flatten_surface is true
     }
   ],
   <a href="#imported-geometries">"import_geometries"</a> : [
@@ -113,8 +113,8 @@ Accepted formats for point clouds are PLY (both binary and ASCII) and XYZ.
       "type": "SurfaceLayer",
       "path": "polygons/Water.geojson",
       "layer_name": "Water",
-      "average_surface":    true,            // Optional - set all points of the surface layer to the same height
-      "surface_percentile": 30               // Percentile of all points of the surface layer to set the height to, required if average_surface is true
+      "flatten_surface":    true,            // Optional - set all points of the surface layer to the same height
+      "surface_percentile": 30               // Percentile of all points of the surface layer to set the height to, required if flatten_surface is true
     }
   ],
   ```
@@ -142,9 +142,9 @@ The following options are used for reconstruction using height information store
 ### SurfaceLayer
 **layer_name**: Name that will be used in the output file [*optional*]. If missing, layers will be named SurfaceLayer_1, SurfaceLayer_2, etc.
 
-**average_surface**: *default*: false; Sets all points of the surface layer to an averaged height [linklink describing more] [*optional*]
+**flatten_surface**: *default*: false; Sets all points of the surface layer to a certain height. [Information here](https://github.com/tudelft3d/City4CFD/wiki/Features#surface-layers) [*optional*]
 
-**surface_percentile**: Sets surface layer points to a defined percentile, required in case *average_surface* is *true*
+**surface_percentile**: Sets surface layer points to a defined percentile, required in case *flatten_surface* is *true*
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
@@ -194,7 +194,7 @@ Information on imported buildings here
        `"influence_region": "polygons/manualInflu.geojson"`
     - *type:* array; manually defining polygon coordinates, e.g.  
        `"influence_region": [[88200, 123400], [88300, 123400], [88300, 123500] [88200, 123500]]`
-  - *BPG*: *type*: null; Using [best practice guidelines](link_in_documentation) to define influence region. Activate by setting to null, e.g. "influence_region": null
+  - *BPG*: *type*: null; Using [best practice guidelines](https://github.com/tudelft3d/City4CFD/wiki/Features#influence-region-and-domain-boundaries) to define influence region. Activate by setting to _null_, e.g. "influence_region": null
 
 **domain_bnd**: Domain dimensions, can be defined in the same three ways as the influence region
 

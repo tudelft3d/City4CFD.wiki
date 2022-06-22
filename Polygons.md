@@ -35,6 +35,16 @@ One polygon contains the whole building footprint, hence LoD1.2 reconstruction w
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
+## Polygon simplification
+
+QGIS contains several simplification algorithms that you can use for footprint simplification. Check the figure below on where to find them.
+
+<p align="center">
+  <img alt="simplified" src="https://user-images.githubusercontent.com/49401914/175077888-44dc373f-d963-47c7-8370-c331049dc504.png">
+</p>
+
+<p align="right">(<a href="#top">back to top</a>)</p>
+
 ## Creating a polygon for influence region/domain boundary
 
 You can use create polygon tool in QGIS in case you would like to manually define influence region/domain extent. First, you need to create a new layer by selecting **Layer** &#8594; **Create New Layer** &#8594; **New Shapefile Layer** and selecting **Polygon** as the **Geometry type**.
@@ -43,7 +53,7 @@ You can use create polygon tool in QGIS in case you would like to manually defin
   <img alt="merged" src="https://user-images.githubusercontent.com/49401914/169912202-ab4f802f-1ea0-4633-8101-753b52251f0b.png">
 </p>
 
-To confirm your selection, click the right mouse button. In the end, you can just export the polygon to GeoJSON format. The same exporting is used when changing to GeoJSON format from other GIS formats.
+To confirm your selection, click the right mouse button. In the end, you can just export the polygon to GeoJSON format. Make sure to export influence region/domain boundary polygons in the same CRS as the buildings and the point cloud. The same exporting is used when changing to GeoJSON format from other GIS formats.
 
 <p align="center">
   <img width="400" alt="export" src="https://user-images.githubusercontent.com/49401914/169863032-b8a5f09f-1b80-4e16-bdee-b1627f2098ab.png">

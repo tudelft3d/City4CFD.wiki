@@ -37,7 +37,7 @@ One polygon contains the whole building footprint, hence LoD1.2 reconstruction w
 
 ## Polygon simplification
 
-QGIS contains several simplification algorithms that you can use for footprint simplification. Check the figure below on where to find them.
+QGIS contains several simplification algorithms you can use for footprint simplification. Check the figure below on where to find them.
 
 <p align="center">
   <img alt="simplified" src="https://user-images.githubusercontent.com/49401914/175077888-44dc373f-d963-47c7-8370-c331049dc504.png">

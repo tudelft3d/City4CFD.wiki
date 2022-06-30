@@ -1,6 +1,6 @@
 The requirements for polygons are the following:
 - They must be in GeoJSON format
-- Individual polygons are valid (Section 2 of [this publication](https://3d.bk.tudelft.nl/hledoux/pdfs/14_cgeo_prepair.pdf)). Invalid polygons in the dataset will be omitted
+- Individual polygons should be valid (Section 2 of [this publication](https://3d.bk.tudelft.nl/hledoux/pdfs/14_cgeo_prepair.pdf)). You might get warning messages and bad results with invalid polygons (garbage in-garbage out)
 - Building footprints have to form a planar partition, i.e. they should not overlap
 
 In case your polygons do not meet the criteria, we suggest you use [QGIS](https://qgis.org/en/site/) for preparation. It is open-source and contains all functionalities you require to prepare the data. Alternatively, you can look into [prepair](https://github.com/tudelft3d/prepair) and [pprepair](https://github.com/tudelft3d/pprepair) for repair of non-valid polygons and planar partitions, respectively.

@@ -1,5 +1,5 @@
 The requirements for polygons are the following:
-- One of the following formats: GeoJSON (triangulated), OBJ, STL, PLY, VTP, OFF
+- Polygons must be in GeoJSON format
 - Individual polygons should be valid (Section 2 of [this publication](https://3d.bk.tudelft.nl/hledoux/pdfs/14_cgeo_prepair.pdf)). You might get warning messages and bad results with invalid polygons (garbage in-garbage out)
 - Building footprints have to form a planar partition, i.e. they should not overlap
 

@@ -20,7 +20,8 @@ This section of the documentation provides a walkthrough of the configuration fi
       "height_attribute": "height",          // Optional - use height from geojson file for reconstruction
       "floor_attribute":  "num_floors",      // Optional - use number of floors for reconstruction
       "floor_height": 3,                     // Floor height, required if 'floor_attribute' is defined
-      "height_attribute_advantage": false    // In case height attribute takes precedence over other reconstruction from point cloud
+      "height_attribute_advantage": false,   // In case height attribute takes precedence over other reconstruction from point cloud
+      "avoid_bad_polys": false               // Optional - ignore or try to reconstruct problematic (non-simple) polygons
     },
     {
       "type": "SurfaceLayer",
@@ -102,7 +103,8 @@ Accepted formats for point clouds are PLY (both binary and ASCII) and XYZ.
       "height_attribute": "height",          // Optional - use height from geojson file for reconstruction
       "floor_attribute":  "num_floors",      // Optional - use number of floors for reconstruction
       "floor_height": 3,                     // Floor height, required if 'floor_attribute' is defined
-      "height_attribute_advantage": false    // In case height attribute takes precedence over other reconstruction from point cloud
+      "height_attribute_advantage": false,   // In case height attribute takes precedence over other reconstruction from point cloud
+      "avoid_bad_polys": false               // Optional - ignore or try to reconstruct problematic (non-simple) polygons
     },
     {
       "type": "SurfaceLayer",
@@ -137,6 +139,8 @@ The following options are used for reconstruction using height information store
 **floor_height**: Floor height in m, required if *floor_attribute* is defined
 
 **height_attribute_advantage**: *default*: false; If true, reconstruction using attributes takes precedence
+
+**avoid_bad_polys**: *default*: false; If true, non-[simple polygons](https://en.wikipedia.org/wiki/Simple_polygon) will not be imported. Otherwise, their import (and possible reconstruction) will be attempted. This could work, but it can also result in bad reconstructions and robustness issues
 
 
 ### SurfaceLayer

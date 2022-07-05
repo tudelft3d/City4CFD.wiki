@@ -89,7 +89,7 @@ This section of the documentation provides a walkthrough of the configuration fi
 ```
   
 This dictionary gives paths to two point clouds -- one used for ground points, and the other one used for buildings. Paths are set relative to the location of the configuration file.
-Accepted formats for point clouds are PLY (both binary and ASCII) and XYZ.
+Accepted formats for point clouds are LAS/LAZ, PLY (both binary and ASCII) and XYZ.
   
  <p align="right">(<a href="#top">back to top</a>)</p>
   
@@ -153,7 +153,7 @@ The following options are used for reconstruction using height information store
 <p align="right">(<a href="#top">back to top</a>)</p>
 
 ## Imported geometries
-Information on imported buildings here
+
 ```
   "import_geometries" : [
     "path": "import_buildings/TUD_geometries.json",
@@ -162,6 +162,8 @@ Information on imported buildings here
     "lod": "1.3"
   ]
 ```
+
+Imported geometries should have one distinctive bottom surface that can be detected as footprint. CityJSON format should have _GroundSurface_ semantic information. Accepted formats are CityJSON, OBJ, STL, PLY, VTP, and OFF.
 
 **advantage**: *default:* true; whether imported buildings take precedence over reconstructed ones
 

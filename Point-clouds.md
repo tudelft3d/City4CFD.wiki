@@ -1,5 +1,5 @@
 The requirements for point clouds are the following:
-- They must be in LAS/LAZ, XYZ or PLY (either binary or ASCII) format
+- They must be in LAS/LAZ, XYZ or PLY format
 - Buildings and terrain are separated into different files. We give advice on how to prepare the data below
 
 We suggest you use [CloudCompare](https://www.danielgm.net/cc/), an open-source point cloud manipulation project and we offer information on preparing a point cloud with it.

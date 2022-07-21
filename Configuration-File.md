@@ -128,27 +128,27 @@ Two types of polygons can be set:
 Polygons are imported in GeoJSON format. Path to polygons is given relative to the location of the configuration file.
 
 ### Building
-**unique_id**: ID of polygons stored in GeoJSON file [*optional*]
+```unique_id```: ID of polygons stored in GeoJSON file [*optional*]
    
    
 The following options are used for reconstruction using height information stored in the GeoJSON file. They are mandatory (height attribute or num floors + floor height) only if the buildings point cloud is missing:\
-**height_attribute**: Name of the height information stored in GeoJSON file for reconstruction
+```height_attribute```: Name of the height information stored in GeoJSON file for reconstruction
 
-**floor_attribute**:  Name of the parameter containing the number of floors
+```floor_attribute```:  Name of the parameter containing the number of floors
 
-**floor_height**: Floor height in m, required if *floor_attribute* is defined
+```floor_height```: Floor height in m, required if *floor_attribute* is defined
 
-**height_attribute_advantage**: *default*: false; If true, reconstruction using attributes takes precedence
+```height_attribute_advantage```: *default*: false; If true, reconstruction using attributes takes precedence
 
-**avoid_bad_polys**: *default*: false; If true, non-[simple polygons](https://en.wikipedia.org/wiki/Simple_polygon) will not be imported. Otherwise, their import (and possible reconstruction) will be attempted. This could work, but it can also result in bad reconstructions and robustness issues
+```avoid_bad_polys```: *default*: false; If true, non-[simple polygons](https://en.wikipedia.org/wiki/Simple_polygon) will not be imported. Otherwise, their import (and possible reconstruction) will be attempted. This could work, but it can also result in bad reconstructions and robustness issues
 
 
 ### SurfaceLayer
-**layer_name**: Name that will be used in the output file [*optional*]. If missing, layers will be named SurfaceLayer_1, SurfaceLayer_2, etc.
+```layer_name```: Name that will be used in the output file [*optional*]. If missing, layers will be named SurfaceLayer_1, SurfaceLayer_2, etc.
 
-**flatten_surface**: *default*: false; Sets all points of the surface layer to a certain height. [Information here](https://github.com/tudelft3d/City4CFD/wiki/Features#surface-layers) [*optional*]
+```flatten_surface```: *default*: false; Sets all points of the surface layer to a certain height. [Information here](https://github.com/tudelft3d/City4CFD/wiki/Features#surface-layers) [*optional*]
 
-**surface_percentile**: Sets surface layer points to a defined percentile, required in case *flatten_surface* is *true*
+```surface_percentile```: Sets surface layer points to a defined percentile, required in case *flatten_surface* is *true*
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
@@ -165,11 +165,11 @@ The following options are used for reconstruction using height information store
 
 Imported geometries should have one distinctive bottom surface that can be detected as footprint. CityJSON format should have _GroundSurface_ semantic information. Accepted formats are CityJSON, OBJ, STL, PLY, VTP, and OFF.
 
-**advantage**: *default:* true; whether imported buildings take precedence over reconstructed ones
+```advantage```: *default:* true; whether imported buildings take precedence over reconstructed ones
 
-**true_height**: *default* true; true if the height is set as a height above sea level, false if building height is relative to ground height
+```true_height```: *default* true; true if the height is set as a height above sea level, false if building height is relative to ground height
 
-**lod**: choose level-of-detail from a CityJSON file
+```lod```: choose level-of-detail from a CityJSON file
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
@@ -191,9 +191,9 @@ Imported geometries should have one distinctive bottom surface that can be detec
                                       // [front, sides, back, top] Rectangle/Ellipse, [sides, top] for round
   ```
 
-**point_of_interest**: Central point of the simulation. All points are translated by these coordinates. It must fall in a building polygon if using BPGs for influence region/domain boundaries
+```point_of_interest```: Central point of the simulation. All points are translated by these coordinates. It must fall in a building polygon if using BPGs for influence region/domain boundaries
 
-**influence_region**: Dimensions of the influence region, can be defined in three ways:
+```influence_region```: Dimensions of the influence region, can be defined in three ways:
   - *Radius*: *type*: number; All buildings that are inside or on the border of a certain radius (in meters) from the point of interest are in the influence region
   - *Polygon*: it can be set in two ways:
     - *type:* string; path to the GeoJSON polygon manually defining the influence region, e.g.  
@@ -202,25 +202,25 @@ Imported geometries should have one distinctive bottom surface that can be detec
        `"influence_region": [[88200, 123400], [88300, 123400], [88300, 123500] [88200, 123500]]`
   - *BPG*: *type*: null; Using [best practice guidelines](https://github.com/tudelft3d/City4CFD/wiki/Features#influence-region-and-domain-boundaries) to define influence region. Activate by setting to _null_, e.g. "influence_region": null
 
-**domain_bnd**: Domain dimensions, can be defined in the same three ways as the influence region
+```domain_bnd```: Domain dimensions, can be defined in the same three ways as the influence region
 
-**top_height**: Top height in meters for a closed domain, overridden if BPGs are used
+```top_height```: Top height in meters for a closed domain, overridden if BPGs are used
 
-**buffer_region**: Creates mainly flat buffer around the edge domain to avoid perturbations close to boundary conditions. Can be extended inwards (less than 0) or outwards (more than 0) [*optional*]
+```buffer_region```: Creates mainly flat buffer around the edge domain to avoid perturbations close to boundary conditions. Can be extended inwards (less than 0) or outwards (more than 0) [*optional*]
 
-**reconstruct_boundaries**: *default*: false; Reconstructs side and top boundaries, effectively closing the geometrical domain
+```reconstruct_boundaries```: *default*: false; Reconstructs side and top boundaries, effectively closing the geometrical domain
 
 The following arguments can/should be used in case BPGs are chosen for domain size:\
-**bnd_type_bpg**: Defines the type of domain that is created using BPGs; three types can be chosen:
+```bnd_type_bpg```: Defines the type of domain that is created using BPGs; three types can be chosen:
   - *"Rectangle"*
   - *"Round"*
   - *"Oval"*
 
-**bpg_blockage_ratio**: *default*: false; Using blockage ratio for as a condition in BPGs. Setting it to *true* uses the default value of 3%, but any number can be set indicating targeted ercentage, eg. "bpg_blockage_ratio": 5
+```bpg_blockage_ratio```: *default*: false; Using blockage ratio for as a condition in BPGs. Setting it to *true* uses the default value of 3%, but any number can be set indicating targeted ercentage, eg. "bpg_blockage_ratio": 5
 
-**flow_direction**: Required for Rectangular and Oval domain, and Round if the blockage ratio is activated.
+```flow_direction```: Required for Rectangular and Oval domain, and Round if the blockage ratio is activated.
 
-**bpg_domain_size**: Overwrites BPG distances from the tallest building. Numbers represent the multiplier of the tallest building in the influence region. Depending on the type of domain, it can be defined as:
+```bpg_domain_size```: Overwrites BPG distances from the tallest building. Numbers represent the multiplier of the tallest building in the influence region. Depending on the type of domain, it can be defined as:
   - Rectangular/Oval domain: [front, side, back, top]; *default*: [5, 5, 15, 6]
   - Round domain: [radius, top]; *default*: [15, 6]
 
@@ -238,17 +238,17 @@ The following arguments can/should be used in case BPGs are chosen for domain si
   "edge_max_len": 2,
 ```
 
-**terrain_thinning**: Percentage of randomly removed points from the point cloud [*optional*]
+```terrain_thinning```: Percentage of randomly removed points from the point cloud [*optional*]
 
-**smooth_terrain**: *default*: false; Gaussian smoothing of terrain points
+```smooth_terrain```: *default*: false; Gaussian smoothing of terrain points
 
-**flat_terrain**:  *default*: false; Make terrain flat at height 0
+```flat_terrain```:  *default*: false; Make terrain flat at height 0
 
-**lod**: Level-of-detail of buildings. For now, only 1.2 is possible
+```lod```: Level-of-detail of buildings. For now, only 1.2 is possible
 
-**building_percentile**: Percentile of building heights from the point cloud that is being used as building height
+```building_percentile```: Percentile of building heights from the point cloud that is being used as building height
 
-**edge_max_len**: Polygon edges longer than the prescribed threshold are shortened. This avoids abrupt jumps in polygon-terrain interpolation
+```edge_max_len```: Polygon edges longer than the prescribed threshold are shortened. This avoids abrupt jumps in polygon-terrain interpolation
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
@@ -263,14 +263,14 @@ The following arguments can/should be used in case BPGs are chosen for domain si
   "log_file": "logFile.log" // Optional, defaults to 'log'
 ```
 
-**output_file_name**
+```output_file_name```
 
-**output_format**: "obj", "stl", or "cityjson"
+```output_format```: "obj", "stl", or "cityjson"
 
-**output_separately**: Defines whether features (buildings, terrain, surface layers) are being outputted as separate files (e.g. Mesh_Buildings.obj, Mesh_Terrain.obj, Mesh_Water.obj, etc.) or if they are being outputted as separate groups (OBJ) or solids (STL) in a single file.
+```output_separately```: Defines whether features (buildings, terrain, surface layers) are being outputted as separate files (e.g. Mesh_Buildings.obj, Mesh_Terrain.obj, Mesh_Water.obj, etc.) or if they are being outputted as separate groups (OBJ) or solids (STL) in a single file.
 
-**output_log**: *default*: false; Flag that defines whether the log file is being outputted
+```output_log```: *default*: false; Flag that defines whether the log file is being outputted
 
-**log_file**: *default*: "log.log"; Log file name
+```log_file```: *default*: "log.log"; Log file name
 
 <p align="right">(<a href="#top">back to top</a>)</p>

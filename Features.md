@@ -25,7 +25,7 @@ Different methods can be combined.
 For now, building reconstruction can be done in LoD1.2 ([more information on LoDs](https://3d.bk.tudelft.nl/lod/)). You can choose which percentile of building points is defined as a building height, as seen in the figure below.
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/49401914/166749586-b5e44a44-ddd1-4af5-9aff-86cb8bda9443.png" width=30%>
+  <img src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/percentiles.png" width=30%>
 </p>
 
 Buildings are seamlessly integrated into the terrain, leaving no gaps at their intersection.
@@ -37,13 +37,13 @@ Buildings are seamlessly integrated into the terrain, leaving no gaps at their i
 Surface layers are 2D polygons representing different surfaces (e.g. paved surfaces, water, low vegetation) that can be used to impose roughness values. They are imprinted into terrain and can be extracted as separate surfaces. They do not overlap with each other and their integration to the terrain is also seamless.
 
 <p align="center">
-  <img width="800" alt="avg" src="https://user-images.githubusercontent.com/49401914/169308355-9039b987-9f8e-4f00-998a-068022215ff6.png">
+  <img width="800" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/surface_layers.png">
 </p>
 
 Sometimes, it is beneficial to force a flat surface. This is especially true when handling water surfaces -- due to the lack of LiDAR points in water, resulting triangulation can end up having zigzagged triangles. Flattening the surface layer solves that issue, see the figure below.
 
 <p align="center">
-  <img width="800" alt="avg" src="https://user-images.githubusercontent.com/49401914/169778942-b68d52c7-026d-4db8-9aad-d7a201f24b42.PNG">
+  <img width="800" alt="avg" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/flatten_layer.PNG">
 </p>
 
 <p align="right">(<a href="#top">back to top</a>)</p>
@@ -60,7 +60,7 @@ The first method is pretty straightforward. All buildings that fall into the cir
 An example of the second method with manually defined polygons can be seen in the figure below.
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/49401914/167156260-cb44e602-b8d4-4c2c-936f-91c8c161eed6.png" width=70%>
+  <img src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/influ_bnd.png" width=70%>
 </p>
 
 The third method uses BPGs to automatically define the influence region and domain extent, respectively.
@@ -69,7 +69,7 @@ The third method uses BPGs to automatically define the influence region and doma
 
 <figure>
 <p align="center">
-  <img width="220" alt="bpginflu" src="https://user-images.githubusercontent.com/49401914/169776126-9cc6f2c3-16ba-4e17-9ae1-e1b12c35e98b.png">
+  <img width="220" alt="bpginflu" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/liubpg.png">
 </p>
  <figcaption><p align="center"><sup><sup>From Liu et. al (2018)</sup></sup></p></figcaption>
 </figure>
@@ -78,11 +78,11 @@ The third method uses BPGs to automatically define the influence region and doma
 **BPGs for the domain extent** use typical guidelines found in works such as [COST Action 732, Franke et. al (2007)](https://www.researchgate.net/publication/257762102_Best_Practice_Guideline_for_the_CFD_Simulation_of_Flows_in_the_Urban_Environment_COST_Action_732_Quality_Assurance_and_Improvement_of_Microscale_Meteorological_Models) and [Tominaga et. al (2008)](https://www.sciencedirect.com/science/article/pii/S0167610508000445). The first condition is the multiplier of the highest building in the influence region, away from the influence region. The second condition is the blockage ratio of the buildings depending on the flow direction. Three types of domains can be set this way: rectangular, round, and oval. A schematic representation of BPGs and types of domains are shown in the figure below.
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/49401914/167819294-510bb990-74cd-4a70-be0a-98d3850e1701.PNG" width=60%>
+  <img src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/domainbpg.PNG" width=60%>
 </p>
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/49401914/169988475-dd34fdbc-26e9-4b29-b89e-5603b3f16905.png" width=80%>
+  <img src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/domainTypes.png" width=80%>
 </p>
 
 ### Domain buffer
@@ -90,7 +90,7 @@ The third method uses BPGs to automatically define the influence region and doma
 A buffer of the domain boundary replaces the non-flat terrain near the domain boundaries with a nearly flat surface. The idea is to remove perturbations near boundaries that can cause numerical stability issues in simulations.
 
 <p align="center">
-  <img width="600" alt="buffer" src="https://user-images.githubusercontent.com/49401914/169772860-85dad67a-8977-450c-b6e8-09729d8e59c1.png">
+  <img width="600" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/buffer.png">
 </p>
 
 <p align="right">(<a href="#top">back to top</a>)</p>

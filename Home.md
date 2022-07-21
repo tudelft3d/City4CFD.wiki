@@ -1,4 +1,4 @@
-<img width="600" alt="reconstructed" src="https://user-images.githubusercontent.com/49401914/169319031-e9e4bc58-18d9-459d-9bd3-e37143f2cfea.png">
+<img width="600" alt="reconstructed" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/doc_welcome.png">
 
 Generating geometries for microscale computational wind engineering simulations is a tedious task for academic and application purposes alike. Researchers and engineers often have to rely on existing 3D geometries which were not made with computational fluid dynamics in mind, leading to a mainly manual and time-consuming task of geometry preparation.
 
@@ -19,4 +19,5 @@ This software is developed by the [3D Geoinformation Research Group](https://3d.
 - [Input Data](Input-Data)
   - [Polygons](Polygons)
   - [Point clouds](Point-clouds)
+  - [Aligning polygons and point clouds](Aligning-polygons-and-point-clouds)
   - [Where to find input data?](Where-to-find-input-data%3F)

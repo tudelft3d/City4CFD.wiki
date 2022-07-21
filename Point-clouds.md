@@ -17,7 +17,7 @@ Please note that City4CFD also has random thinning implemented as part of the wo
 Point clouds are generally available in LAS/LAZ formats, which, by default, [contain specific classes](https://www.usna.edu/Users/oceano/pguth/md_help/html/las_format_classification_codes.htm), with the two of them reserved for ground (class 2) and buildings (class 6). However, not every point cloud is nicely classified. You can check for classification in CloudCompare.
 
 <p align="center">
-  <img alt="pointcloud" src="https://user-images.githubusercontent.com/49401914/169911948-5b42d890-92bb-43c4-a0a0-51ba62452a7e.png">
+  <img alt="pointcloud" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/classification.png">
 </p>
 
 In case the ground and buildings are properly classified, you can use [this script](https://github.com/tudelft3d/City4CFD/blob/main/tools/prepare_point_cloud.sh) that automatically loads the point cloud and extracts the classes, or through **Edit** &#8594; **Scalar Fields** &#8594; **Filter By Value** with classification selected as an active scalar field in the property menu.

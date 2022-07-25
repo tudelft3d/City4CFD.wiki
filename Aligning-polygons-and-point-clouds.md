@@ -19,7 +19,16 @@ Pay attention to units. There is a good chance you will need them in meters. To 
 
 The project CRS is written at the bottom-right of the window. To change it, you can click on it and type in the new CRS, or you can right-click on the layer and choose **Layer CRS -> Set Project CRS from Layer**
 
-**If your polygons and point cloud are visually not aligned in QGIS**, it means one (or even both) of them are not imported into the program correctly, i.e. in a wrong CRS. To fix this, you might have to do a bit of guesswork by changing the layer's source CRS.
+**If your polygons and point cloud are visually not aligned in QGIS**, it means one (or even both) of them are not imported into the program correctly, i.e. in a wrong CRS. Notice that in the first figure below both polygon and point cloud layers are set as visible. However, we can only see polygons. The second figure below shows properly aligned datasets.
+
+<p align="center">
+  <img alt="not_aligned" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/not_aligned.png">
+</p>
+<p align="center">
+  <img alt="aligned" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/aligned.png">
+</p>
+
+To fix this, you might have to do a bit of guesswork by changing the layer's source CRS:
 
 <p align="center">
   <img width="600" alt="changesrc" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/changesource.png">

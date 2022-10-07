@@ -17,8 +17,8 @@ Supported formats for each of the data types are written in the table below.
 
 | Input data    | Format        |
 | ------------- | ------------- |
-| 2D polygons   | GeoJSON      |
-| Point cloud   | LAS/LAZ, XYZ, PLY |
+| 2D polygons   | GeoJSON               |
+| Point cloud   | LAS/LAZ, TXT/XYZ, PLY |
 | Imported geometries | CityJSON (triangulated), OBJ, STL, PLY, VTP, OFF |
 
 

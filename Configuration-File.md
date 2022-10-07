@@ -60,8 +60,11 @@ This section of the documentation provides a walkthrough of the configuration fi
                                       // [front, sides, back, top] Rectangle/Ellipse, [sides, top] for round
 
   <a href="#terrain-and-building-reconstruction">//- Terrain and building reconstruction</a> 
-  "terrain_thinning": 90,             // Optional - percentage of randomly removed terrain points
-  "smooth_terrain":   true,           // Optional - smoothing flag
+  "terrain_thinning": 80,             // Optional - percentage of randomly removed terrain points
+  "smooth_terrain": {                 // Optional - smoothing flag
+    "iterations": 1,                  //            number of smoothing iterations. Typical numbers are 1-10
+    "max_pts": 250000                 //            number of points after optimized thinning for smoothing 
+  },  
   "flat_terrain":     false,          // Optional - make terrain flat
 
   "lod": "1.2",
@@ -228,8 +231,11 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 
 ## Terrain and building reconstruction
 ```
-  "terrain_thinning": 90,             // Optional - percentage of randomly removed terrain points
-  "smooth_terrain":   true,           // Optional - smoothing flag
+  "terrain_thinning": 80,             // Optional - percentage of randomly removed terrain points
+  "smooth_terrain": {                 // Optional - smoothing flag
+    "iterations": 1,                  //            number of smoothing iterations. Typical numbers are 1-10
+    "max_pts": 250000                 //            number of points after optimized thinning for smoothing 
+  },
   "flat_terrain":     false,          // Optional - make terrain flat
 
   "lod": "1.2",
@@ -238,9 +244,13 @@ The following arguments can/should be used in case BPGs are chosen for domain si
   "edge_max_len": 2,
 ```
 
-```terrain_thinning```: Percentage of randomly removed points from the point cloud [*optional*]
+```smooth_terrain```: Terrain smoothing [*optional*]
 
-```smooth_terrain```: *default*: false; Gaussian smoothing of terrain points
+- ```iterations```: Number of smoothing iterations. Typical number is 1-10
+
+- ```max_pts```: Additional optimized thinning of terrain points for smoothing. Required due to increased computational effort of the smoothing. Suggested number is 200-250k, but can be higher with increased reconstruction times
+
+```terrain_thinning```: Percentage of randomly removed points from the point cloud [*optional*]
 
 ```flat_terrain```:  *default*: false; Make terrain flat at height 0
 

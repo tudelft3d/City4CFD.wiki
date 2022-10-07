@@ -4,7 +4,7 @@ In case you would like to use City4CFD but are unfamiliar with the input data, w
 
 Building footprints are available for many locations, usually created by national mapping/cadastral agencies or voluntary geoinformation. Here you can find information on freely available data:
 - Urban Analytics Lab at NUS keeps track of [open government data on buildings](https://ual.sg/project/ogbd/).
-- [OpenStreetMap](https://www.openstreetmap.org/#map=7/52.154/5.295) - Voluntary geoinformation, contains many buildings and other polygons/surfaces.
+- [OpenStreetMap](https://www.openstreetmap.org/#map=7/52.154/5.295) - Voluntary geoinformation, contains many buildings and other polygons/surfaces. You can follow [this tutorial](https://tudelft3d.github.io/3dfier/building_footprints_from_openstreetmap.html) to extract footprints from OSM.
 - [Microsoft's building footprint database](https://github.com/microsoft/GlobalMLBuildingFootprints) - Microsoft released (and maintains) a large database of building footprints all around the world. The link above also contains references to other releases by Microsoft.
 
 Please note that there are also data that are not freely available. Data quantity and quality vary from one part of the world to another and we suggest you also do the research yourself.

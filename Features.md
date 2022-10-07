@@ -5,10 +5,13 @@ This page explains the basic functionalities of City4CFD. Conceptually, features
   - Influence region and domain boundaries
 
 ## Terrain
-Terrain is generated from a point cloud (PLY or XYZ format) as a triangulated irregular network (TIN). 
-(we plan to add LAS/LAZ support soon)
+The terrain is generated from a point cloud (LAS/LAZ, PLY, or TXT/XYZ format) as a triangulated irregular network (TIN).
 
-Terrain can be smoothed using the Gaussian smoothing filter.
+Terrain can be thinned (points removed to increase efficiency) and smoothed. The intensity of thinning and smoothing can be controlled with parameters. You can see a terrain example before and after 5 smoothing iterations below.
+
+<p align="center">
+  <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/smoothing.png">
+</p>
 
 By not including the point cloud, the terrain will be approximated as a flat surface.
 

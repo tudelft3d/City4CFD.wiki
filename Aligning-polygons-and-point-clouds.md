@@ -44,13 +44,15 @@ Once you have the alignment right, you can use the reprojection tool to fix the 
 
 By changing the project CRS, you can check how your layers look in different projections -- this is just visualization, layer CRS' are the ones that matter for reconstruction. In case you have to change the CRS of a **polygon**, check the last figure in the [Polygon](https://github.com/tudelft3d/City4CFD/wiki/Polygons) section of the documentation.
 
-To change the CRS of the point cloud, we recommend you use the *las2las* utility of LAStools. If you compiled City4CFD from the source, the utility is located in ```thirdparty/LAStools/bin64/las2las64```. Otherwise, you have to compile [LAStools](https://github.com/LAStools/LAStools) yourself which is pretty simple and straightforward. To transform the point cloud, type:
+To change the CRS of the point cloud, we recommend you use the *las2las* utility of [LAStools](https://github.com/LAStools/LAStools). It is compiled as a separate executable in this project under the name ```city4cfd_las2las```. To transform the point cloud with the compiled code, type:
 
-```/path/to/city4cfd/thirdparty/LAStools/bin64/las2las64 -i input_file.laz -target_epsg xxxx -o output_file.laz```
+```./build/tools/LAStools/city4cfd_las2las -i input_file.laz -target_epsg xxxx -o output_file.laz```
 
 If the point cloud is missing CRS information (it will say 'unknown' in QGIS), you can set it with `-epsg` flag, e.g.
 
-```/path/to/city4cfd/thirdparty/LAStools/bin64/las2las64 -i input_file.laz -epsg xxxx -target_epsg xxxx -o output_file.laz```
+```./build/tools/LAStools/city4cfd_las2las -i input_file.laz -epsg xxxx -target_epsg xxxx -o output_file.laz```
+
+For macOS and Docker you can directly call the executable, i.e. ```city4cfd_las2las``` or ```./city4cfd_docker.sh city4cfd_las2las```, respectively.
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 

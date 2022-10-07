@@ -1,13 +1,13 @@
 The requirements for point clouds are the following:
-- They must be in LAS/LAZ, TXT/XYZ or PLY format
-- Buildings and terrain are separated into different files. We give advice on how to prepare the data below
+- They must be in LAS/LAZ, TXT/XYZ, or PLY format
+- Buildings and terrain are separated into different files. We advise on how to prepare the data below
 
-Point clouds are typically stored in a LAS/LAZ format and you can use our point cloud preparation tool to extract the ground and buildling points. To examine the point cloud, we suggest you use [CloudCompare](https://www.danielgm.net/cc/), an open-source point cloud manipulation project and we offer information on preparing a point cloud with it. Alternatively, you can load LAZ/LAS files directly into QGIS.
+Point clouds are typically stored in a LAS/LAZ format and you can use our point cloud preparation tool to extract the ground and building points. To examine the point cloud, we suggest you use [CloudCompare](https://www.danielgm.net/cc/), an open-source point cloud manipulation project and we offer information on preparing a point cloud with it. Alternatively, you can load LAZ/LAS files directly into QGIS.
 
 ## Automatic preparation
 The point cloud preparation tool can extract points in two ways, depending on whether the point cloud is already classified or not:
-- If the point cloud is classified, you can extract ground/water and building classes directly. According to LAS standard, the ground and water classes are 2 and 9, respectively, whereas building class is number 6.
-- If the point is not classified, the tool can apply the Cloth Simulation Filter (CSF) to separate ground and non-ground points. The success of the CSF depends on the toplogy of the region in question, so for the best results it would be the best to have a properly classified point cloud.
+- If the point cloud is classified, you can extract ground/water and building classes directly. According to the LAS standard, the ground and water classes are 2 and 9, respectively, whereas the building class is number 6.
+- If the point is not classified, the tool can apply the Cloth Simulation Filter (CSF) to separate ground and non-ground points. The success of the CSF depends on the topology of the region in question, so for the best results, we advise to have a properly classified point cloud.
 
 The tool is compiled as a separate executable in the project. If you compiled the code yourself, you can find it in the following path:
 ```$build_folder/tools/point_cloud_preparation/city4cfd_pcprep```. For other methods of installation, you can directly run the executable with the JSON configuration file as the input, e.g.
@@ -16,7 +16,7 @@ The tool is compiled as a separate executable in the project. If you compiled th
 city4cfd_pcprep config.json
 ```
 
-or, in case of Docker
+or, in the case of Docker
 
 ```
 ./city4cfd_docker.sh city4cfd_pcprep config.json
@@ -40,9 +40,9 @@ An example of the JSON configuration file can be found [here](https://github.com
 
 ```las_files```: You can add multiple LAS/LAZ tiles and the tool will conduct merging. If you are using one file, **do not forget to remove the comma after the filename**. This is the only compulsory argument in the configuration file, the rest are optional.
 
-```ground_classes```: By default it is 2 and 9, which are ground and water point according to LAS format specification.
+```ground_classes```: We suggest using 2 and 9 in the case of a classified point cloud, which are ground and water points according to the LAS format specification.
 
-```building_classes```: By default it is 6 according to LAS specification.
+```building_classes```: We suggest using 6 in the case of a classified point cloud, according to the LAS specification.
 
 ```bbox```: Exclude the unnecessary points by setting the bounding box in format [xmin, ymin, xmax, ymax].
 
@@ -78,11 +78,11 @@ When buildings and ground are not properly classified, you can use the whole poi
 We can propose the following workflow for preparing the point cloud:
 - Load the point cloud into CloudCompare
 - Subsample with random thinning in case of a large number of points (tens of millions)
-- If point cloud is classified:
+- If the point cloud is classified:
   - Extract buildings (class 6), extract terrain (class 2) with water points (class 9)
   - Conduct additional space-based thinning (e.g. 10 m) if you would like isotropic terrain mesh
   - Export buildings and terrain + water separately to different PLY or XYZ files
-- If point cloud is not classified:
+- If the point cloud is not classified:
   -  Perform terrain filtering with the CSF
   -  Conduct additional space-based thinning on the ground points if you would like isotropic terrain mesh
   -  Export the off-ground point cloud and use it as input for buildings, export the ground point cloud and use it for terrain

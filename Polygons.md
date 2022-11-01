@@ -47,7 +47,7 @@ QGIS contains several simplification algorithms you can use for footprint simpli
 
 ## Creating a polygon for influence region/domain boundary
 
-You can use create polygon tool in QGIS in case you would like to manually define influence region/domain extent. First, you need to create a new layer by selecting **Layer** &#8594; **Create New Layer** &#8594; **New Shapefile Layer** and selecting **Polygon** as the **Geometry type**.
+You can use create polygon tool in QGIS in case you would like to manually define influence region/domain extent. First, you need to create a new layer by selecting **Layer** &#8594; **Create New Layer** &#8594; **New Temporary Scratch Layer** and selecting **Polygon** as the **Geometry type**.
 
 <p align="center">
   <img alt="merged" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/createpoly.png">

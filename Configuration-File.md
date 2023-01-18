@@ -21,7 +21,8 @@ This section of the documentation provides a walkthrough of the configuration fi
       "floor_attribute":  "num_floors",      // Optional - use number of floors for reconstruction
       "floor_height": 3,                     // Floor height, required if 'floor_attribute' is defined
       "height_attribute_advantage": false,   // In case height attribute takes precedence over other reconstruction from point cloud
-      "avoid_bad_polys": false               // Optional - ignore or try to reconstruct problematic (non-simple) polygons
+      "avoid_bad_polys": false,              // Optional - ignore or try to reconstruct problematic (non-simple) polygons
+      "refine": false                        // Optional - refine surface
     },
     {
       "type": "SurfaceLayer",
@@ -32,7 +33,8 @@ This section of the documentation provides a walkthrough of the configuration fi
       "type": "SurfaceLayer",
       "path": "polygons/Water.geojson",
       "layer_name": "Water",
-      "flatten_surface":    true,            // Optional - set all points of the surface layer to the same height
+      "flatten_surface":         true,       // Optional - set all points of the surface layer to the same height
+      "flatten_vertical_border": true,       // Optional - enforce vertical walls between terrain and flattened surface
       "surface_percentile": 30               // Percentile of all points of the surface layer to set the height to, required if flatten_surface is true
     }
   ],
@@ -40,7 +42,8 @@ This section of the documentation provides a walkthrough of the configuration fi
     "path": "import_buildings/TUD_geometries.json",*
     "advantage":   true,
     "true_height": true,
-    "lod": "1.3"
+    "lod": "1.3",
+    "refine": false                          // Optional - refine surface
   ]
 
   <a href="#domain-dimensions">//-- Domain dimensions</a> 
@@ -69,8 +72,10 @@ This section of the documentation provides a walkthrough of the configuration fi
 
   "lod": "1.2",
   "building_percentile": 90,
+  "min_height": 2,                    // Optional - define the minimum allowed height for buildilng reconstruction
+  "reconstruct_failed": false,        // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
 
-  "edge_max_len": 2,
+  "edge_max_len": 5,
 
   <a href="#output-and-log">//-- Output and log</a> 
   "output_file_name":  "Mesh",
@@ -107,7 +112,8 @@ Accepted formats for point clouds are LAS/LAZ, PLY (both binary and ASCII) and X
       "floor_attribute":  "num_floors",      // Optional - use number of floors for reconstruction
       "floor_height": 3,                     // Floor height, required if 'floor_attribute' is defined
       "height_attribute_advantage": false,   // In case height attribute takes precedence over other reconstruction from point cloud
-      "avoid_bad_polys": false               // Optional - ignore or try to reconstruct problematic (non-simple) polygons
+      "avoid_bad_polys": false,              // Optional - ignore or try to reconstruct problematic (non-simple) polygons
+      "refine": false                        // Optional - refine surface
     },
     {
       "type": "SurfaceLayer",
@@ -118,7 +124,8 @@ Accepted formats for point clouds are LAS/LAZ, PLY (both binary and ASCII) and X
       "type": "SurfaceLayer",
       "path": "polygons/Water.geojson",
       "layer_name": "Water",
-      "flatten_surface":    true,            // Optional - set all points of the surface layer to the same height
+      "flatten_surface":         true,       // Optional - set all points of the surface layer to the same height
+      "flatten_vertical_border": true,       // Optional - enforce vertical walls between terrain and flattened surface
       "surface_percentile": 30               // Percentile of all points of the surface layer to set the height to, required if flatten_surface is true
     }
   ],
@@ -145,11 +152,15 @@ The following options are used for reconstruction using height information store
 
 ```avoid_bad_polys```: *default*: false; If true, non-[simple polygons](https://en.wikipedia.org/wiki/Simple_polygon) will not be imported. Otherwise, their import (and possible reconstruction) will be attempted. This could work, but it can also result in bad reconstructions and robustness issues
 
+```refine```: *default*: false; If true, refines (isotropically remeshes) building surfaces. It might introduce self-intersections
+
 
 ### SurfaceLayer
 ```layer_name```: Name that will be used in the output file [*optional*]. If missing, layers will be named SurfaceLayer_1, SurfaceLayer_2, etc.
 
 ```flatten_surface```: *default*: false; Sets all points of the surface layer to a certain height. [Information here](https://github.com/tudelft3d/City4CFD/wiki/Features#surface-layers) [*optional*]
+
+```flatten_vertical_border```: *default*: false; Enforces vertical walls between surface layers and terrain. **WARNING**: it can be resource-intensive [*optional*]
 
 ```surface_percentile```: Sets surface layer points to a defined percentile, required in case *flatten_surface* is *true*
 
@@ -162,7 +173,8 @@ The following options are used for reconstruction using height information store
     "path": "import_buildings/TUD_geometries.json",
     "advantage":   true,
     "true_height": true,
-    "lod": "1.3"
+    "lod": "1.3",
+    "refine": false                        // Optional - refine surface
   ]
 ```
 
@@ -173,6 +185,8 @@ Imported geometries should have one distinctive bottom surface that can be detec
 ```true_height```: *default* true; true if the height is set as a height above sea level, false if building height is relative to ground height
 
 ```lod```: choose level-of-detail from a CityJSON file
+
+```refine```: *default*: false; If true, refines (isotropically remeshes) building surfaces. It might introduce self-intersections or affect robustness depending on the input quality
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
@@ -240,8 +254,10 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 
   "lod": "1.2",
   "building_percentile": 90,
+  "min_height": 2,                    // Optional - define the minimum allowed height for buildilng reconstruction
+  "reconstruct_failed": false,        // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
 
-  "edge_max_len": 2,
+  "edge_max_len": 5,
 ```
 
 ```smooth_terrain```: Terrain smoothing [*optional*]
@@ -257,6 +273,10 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 ```lod```: Level-of-detail of buildings. For now, only 1.2 is possible
 
 ```building_percentile```: Percentile of building heights from the point cloud that is being used as building height
+
+```min_height```: *default*: 2; Minimum height for building reconstruction. Lower buildings will reconstruct at that height [*optional*]
+
+```reconstruct_failed```: If true, reconstruct buildings that failed reconstruction (e.g. missing points) at minimum height [*optional*]
 
 ```edge_max_len```: Polygon edges longer than the prescribed threshold are shortened. This avoids abrupt jumps in polygon-terrain interpolation
 

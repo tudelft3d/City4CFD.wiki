@@ -1,1 +1,1 @@
-Copyright (c) 2021-2022 3D Geoinformation, Delft University of Technology
+Copyright (c) 2021-2023 3D Geoinformation, Delft University of Technology

@@ -16,8 +16,8 @@ This section of the documentation provides a walkthrough of the configuration fi
     {
       "type": "Building",
       "path": "polygons/tudcampus.geojson",
-      "unique_id": "gid"                     // Optional - use building ID from geojson file
-      "height_attribute": "height",          // Optional - use height from geojson file for reconstruction
+      "unique_id": "gid"                     // Optional - use building ID from the polygon file
+      "height_attribute": "height",          // Optional - use height from the polygon file for reconstruction
       "floor_attribute":  "num_floors",      // Optional - use number of floors for reconstruction
       "floor_height": 3,                     // Floor height, required if 'floor_attribute' is defined
       "height_attribute_advantage": false,   // In case height attribute takes precedence over other reconstruction from point cloud
@@ -48,7 +48,7 @@ This section of the documentation provides a walkthrough of the configuration fi
 
   <a href="#domain-dimensions">//-- Domain dimensions</a> 
   "point_of_interest": [85376, 446125],
-  "influence_region": 300,            // Radius, Polygon points, GeoJSON polygon, or null for BPG
+  "influence_region": 300,            // Radius, Polygon points, imported polygon, or null for BPG
   "domain_bnd":       null,           // Same as above
   "top_height":       300,            // Doesn't matter if BPG are used for domain size
   
@@ -107,8 +107,8 @@ Accepted formats for point clouds are LAS/LAZ, PLY (both binary and ASCII) and X
     {
       "type": "Building",
       "path": "polygons/tudcampus.geojson",
-      "unique_id": "gid"                     // Optional - use building ID from geojson file
-      "height_attribute": "height",          // Optional - use height from geojson file for reconstruction
+      "unique_id": "gid"                     // Optional - use building ID from the polygon file
+      "height_attribute": "height",          // Optional - use height from the polygon file for reconstruction
       "floor_attribute":  "num_floors",      // Optional - use number of floors for reconstruction
       "floor_height": 3,                     // Floor height, required if 'floor_attribute' is defined
       "height_attribute_advantage": false,   // In case height attribute takes precedence over other reconstruction from point cloud
@@ -138,11 +138,11 @@ Two types of polygons can be set:
 Polygons are imported in GeoJSON format. Path to polygons is given relative to the location of the configuration file.
 
 ### Building
-```unique_id```: ID of polygons stored in GeoJSON file [*optional*]
+```unique_id```: ID of polygons stored in the polygon file [*optional*]
    
    
-The following options are used for reconstruction using height information stored in the GeoJSON file. They are mandatory (height attribute or num floors + floor height) only if the buildings point cloud is missing:\
-```height_attribute```: Name of the height information stored in GeoJSON file for reconstruction
+The following options are used for reconstruction using height information stored in the polygon file. They are mandatory (height attribute or num floors + floor height) only if the buildings point cloud is missing:\
+```height_attribute```: Name of the height information stored in the polygon file for reconstruction
 
 ```floor_attribute```:  Name of the parameter containing the number of floors
 
@@ -193,7 +193,7 @@ Imported geometries should have one distinctive bottom surface that can be detec
 ## Domain dimensions
 ```
   "point_of_interest": [85376, 446125],
-  "influence_region": 300,            // Radius, Polygon points, GeoJSON polygon, or null for BPG
+  "influence_region": 300,            // Radius, Polygon points, imported polygon, or null for BPG
   "domain_bnd":       null,           // Same as above
   "top_height":       300,            // Doesn't matter if BPG are used for domain size
   
@@ -213,7 +213,7 @@ Imported geometries should have one distinctive bottom surface that can be detec
 ```influence_region```: Dimensions of the influence region, can be defined in three ways:
   - *Radius*: *type*: number; All buildings that are inside or on the border of a certain radius (in meters) from the point of interest are in the influence region
   - *Polygon*: it can be set in two ways:
-    - *type:* string; path to the GeoJSON polygon manually defining the influence region, e.g.  
+    - *type:* string; path to the polygon manually defining the influence region, e.g.  
        `"influence_region": "polygons/manualInflu.geojson"`
     - *type:* array; manually defining polygon coordinates, e.g.  
        `"influence_region": [[88200, 123400], [88300, 123400], [88300, 123500] [88200, 123500]]`

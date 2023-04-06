@@ -55,7 +55,7 @@ Sometimes, it is beneficial to force a flat surface. This is especially true whe
 
 We refer to the influence region as the region where buildings are explicitly reconstructed. Both the influence region and the domain extent can be defined in three ways:
 - With the point of interest and prescribed radius
-- With a GeoJSON polygon or manually added polygon coordinates
+- With an imported polygon or manually added polygon coordinates
 - Automatically, using the best practice guidelines (BPGs)
 
 The first method is pretty straightforward. All buildings that fall into the circle or those that are on the border of the circle with prescribed origin (i.e. point of interest) and radius are reconstructed, while the others are not. This method for the domain extent creates a round (circular) domain.

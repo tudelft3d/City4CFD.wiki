@@ -17,7 +17,7 @@ Supported formats for each of the data types are written in the table below.
 
 | Input data    | Format        |
 | ------------- | ------------- |
-| 2D polygons   | GeoJSON               |
+| 2D polygons   | [GDAL-supported formats](https://gdal.org/drivers/vector/index.html)               |
 | Point cloud   | LAS/LAZ, TXT/XYZ, PLY |
 | Imported geometries | CityJSON (triangulated), OBJ, STL, PLY, VTP, OFF |
 

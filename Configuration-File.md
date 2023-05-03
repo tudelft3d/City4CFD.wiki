@@ -48,32 +48,33 @@ This section of the documentation provides a walkthrough of the configuration fi
 
   <a href="#domain-dimensions">//-- Domain dimensions</a> 
   "point_of_interest": [85376, 446125],
-  "influence_region": 300,            // Radius, Polygon points, imported polygon, or null for BPG
-  "domain_bnd":       null,           // Same as above
-  "top_height":       300,            // Doesn't matter if BPG are used for domain size
+  "influence_region": 300,             // Radius, Polygon points, imported polygon, or null for BPG
+  "domain_bnd":       null,            // Same as above
+  "top_height":       300,             // Doesn't matter if BPG are used for domain size
   
 
-  "buffer_region":    -20,            // Optional - buffer region size in percentage of distance to bndpoly centroid
-  "reconstruct_boundaries: true       // Optional - reconstruct sides and top of the domain, default: false
+  "buffer_region":    -20,             // Optional - buffer region size in percentage of distance to bndpoly centroid
+  "reconstruct_boundaries: true        // Optional - reconstruct sides and top of the domain, default: false
   //- Arguments required only if using BPG
-  "bnd_type_bpg": "Rectangle",        // Round, Rectangle, Oval. Matters only if using BPG
-  "bpg_blockage_ratio": false,        // Optional - blockage ratio BPG. Can be set as 'true' for default, or as a number defining max allowed blockage ratio
-  "flow_direction":  [1, 1],          // Required for Rectangular and Oval domain, and Round with the blockage ratio
-  "bpg_domain_size": [5, 5, 15, 6],   // Optional - overwrites bpg distances from tallest building
-                                      // [front, sides, back, top] Rectangle/Ellipse, [sides, top] for round
+  "bnd_type_bpg": "Rectangle",         // Round, Rectangle, Oval. Matters only if using BPG
+  "bpg_blockage_ratio": false,         // Optional - blockage ratio BPG. Can be set as 'true' for default, or as a number defining max allowed blockage ratio
+  "flow_direction":  [1, 1],           // Required for Rectangular and Oval domain, and Round with the blockage ratio
+  "bpg_domain_size": [5, 5, 15, 6],    // Optional - overwrites bpg distances from tallest building
+                                       // [front, sides, back, top] Rectangle/Ellipse, [sides, top] for round
 
   <a href="#terrain-and-building-reconstruction">//- Terrain and building reconstruction</a> 
-  "terrain_thinning": 80,             // Optional - percentage of randomly removed terrain points
-  "smooth_terrain": {                 // Optional - smoothing flag
-    "iterations": 1,                  //            number of smoothing iterations. Typical numbers are 1-10
-    "max_pts": 250000                 //            number of points after optimized thinning for smoothing 
+  "terrain_thinning": 80,              // Optional - percentage of randomly removed terrain points
+  "smooth_terrain": {                  // Optional - smoothing flag
+    "iterations": 1,                   //            number of smoothing iterations. Typical numbers are 1-10
+    "max_pts": 250000                  //            number of points after optimized thinning for smoothing 
   },  
-  "flat_terrain":     false,          // Optional - make terrain flat
+  "flat_terrain":     false,           // Optional - make terrain flat
 
   "lod": "1.2",
   "building_percentile": 90,
-  "min_height": 2,                    // Optional - define the minimum allowed height for buildilng reconstruction
-  "reconstruct_failed": false,        // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
+  "min_height": 2,                     // Optional - define the minimum allowed height for buildilng reconstruction
+  "reconstruct_failed": false,         // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
+  "intersect_buildings_terrain": false // Optional - make buildings protrude through terrain
 
   "edge_max_len": 5,
 
@@ -245,17 +246,19 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 
 ## Terrain and building reconstruction
 ```
-  "terrain_thinning": 80,             // Optional - percentage of randomly removed terrain points
-  "smooth_terrain": {                 // Optional - smoothing flag
-    "iterations": 1,                  //            number of smoothing iterations. Typical numbers are 1-10
-    "max_pts": 250000                 //            number of points after optimized thinning for smoothing 
+  "terrain_thinning": 80,                // Optional - percentage of randomly removed terrain points
+  "smooth_terrain": {                    // Optional - smoothing flag
+    "iterations": 1,                     //            number of smoothing iterations. Typical numbers are 1-10
+    "max_pts": 250000                    //            number of points after optimized thinning for smoothing 
   },
-  "flat_terrain":     false,          // Optional - make terrain flat
+  "flat_terrain":     false,             // Optional - make terrain flat
 
   "lod": "1.2",
   "building_percentile": 90,
-  "min_height": 2,                    // Optional - define the minimum allowed height for buildilng reconstruction
-  "reconstruct_failed": false,        // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
+  "min_height": 2,                       // Optional - define the minimum allowed height for buildilng reconstruction
+  "reconstruct_failed": false,           // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
+    "intersect_buildings_terrain": false // Optional - make buildings protrude through terrain
+
 
   "edge_max_len": 5,
 ```
@@ -277,6 +280,8 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 ```min_height```: *default*: 2; Minimum height for building reconstruction. Lower buildings will reconstruct at that height [*optional*]
 
 ```reconstruct_failed```: If true, reconstruct buildings that failed reconstruction (e.g. missing points) at minimum height [*optional*]
+
+```intersect_buildings_terrain```: If true, buildings will intersect terrain instead of being adjacent to it [*optional*]
 
 ```edge_max_len```: Polygon edges longer than the prescribed threshold are shortened. This avoids abrupt jumps in polygon-terrain interpolation
 

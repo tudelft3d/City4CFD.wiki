@@ -1,5 +1,5 @@
 The requirements for polygons are the following:
-- Polygons must be in GeoJSON format
+- Polygons must be in one of [GDAL-supported formats](https://gdal.org/drivers/vector/index.html)
 - Individual polygons should be valid (Section 2 of [this publication](https://3d.bk.tudelft.nl/hledoux/pdfs/14_cgeo_prepair.pdf)). You might get warning messages and bad results with invalid polygons (garbage in-garbage out)
 - Building footprints have to form a planar partition, i.e. they should not overlap
 
@@ -53,7 +53,7 @@ You can use create polygon tool in QGIS in case you would like to manually defin
   <img alt="merged" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/createpoly.png">
 </p>
 
-To confirm your selection, click the right mouse button. In the end, you can just export the polygon to GeoJSON format. Make sure to export influence region/domain boundary polygons in the same CRS as the buildings and the point cloud. The same exporting is used when changing to GeoJSON format from other GIS formats.
+To confirm your selection, click the right mouse button. In the end, you can just export the polygon to any format (e.g. GeoJSON). Make sure to export influence region/domain boundary polygons in the same CRS as the buildings and the point cloud.
 
 <p align="center">
   <img width="400" alt="export" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/exportpoly.png">

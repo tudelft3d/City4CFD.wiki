@@ -121,7 +121,7 @@ To import the other surfaces:
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image20.png">
 </p>
 
-- You can also dissolve several of the polygons, but be careful, if then you cut your domain in City4CFD and the polygon might be eliminate. Just split it at the boundaries of your zone of interest. 
+- You can also dissolve several polygons, but be careful -- City4CFD will remove polygons that are bigger than the domain. If your merged polygons extend further than the domain boundaries, they will not be reconstructed. To mitigate the issue, you can split polygons at the boundaries of your domain. 
 
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image21.png">

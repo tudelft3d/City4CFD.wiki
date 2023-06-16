@@ -5,9 +5,9 @@
 Luckily the Netherlands has really high quality point clouds freely available. The format for point clouds can be multiple: *.laz, *.txt, *.ply.
 To get the point clouds there are two options now: 
 
-- Options 1: https://app.pdok.nl/rws/ahn3/download-page/
+- Option 1: https://app.pdok.nl/rws/ahn3/download-page/
 
-- Options 2: https://geotiles.nl/
+- Option 2: https://geotiles.nl/
 
 In the case of Delfshaven these are the two tiles selected: 
 
@@ -34,7 +34,7 @@ For other types of surfaces:
 
 ### Set-up visualization and CRS
 
-In order to prepare all this data together to use in city4CFD we need to run a set of preprocessing steps within QGIS:
+In order to prepare all this data together to use in City4CFD we need to run a set of preprocessing steps within QGIS:
 
 - Open a map so you have proper visualization of the location of interest:
 <p align="center">
@@ -112,7 +112,7 @@ To import the other surfaces:
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image20.png">
 </p>
-- You can also dissolve several of the polygons, but be careful, if then you cut your domain in city4CFD and the polygon might be eliminate. Just split it at the boundaries of your zone of interest. 
+- You can also dissolve several of the polygons, but be careful, if then you cut your domain in City4CFD and the polygon might be eliminate. Just split it at the boundaries of your zone of interest. 
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image21.png">
 </p>

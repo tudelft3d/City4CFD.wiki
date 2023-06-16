@@ -1,6 +1,5 @@
+## Collect the necessary data
 
-# Notes on how to set-up a case in The Netherlands for city4CFD
--
 ### Step 1: Point clouds
 
 Luckily the Netherlands has really high quality point clouds freely available. The format for point clouds can be multiple: *.laz, *.txt, *.ply.
@@ -30,6 +29,8 @@ For other types of surfaces:
 
 - https://app.pdok.nl/lv/bgt/download-viewer/
 - Download "gmllight" type of data for the tiles of interest.
+
+## Reconstruct geometry
 
 In order to prepare all this data together to use in city4CFD we need to run a set of preprocessing steps within QGIS:
 

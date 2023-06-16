@@ -99,7 +99,7 @@ To import the other surfaces:
 </p>
 - To check the leftmost southmost point and rightmost topmost point in your domain I used the coordinate capture from QGIS and the polygon with which I sampled the data.
 
-### Check the reconstruction and merge polygons where necessary (most times water surfaces):
+### Merge polygons where necessary
 
 - When you have troubles with the water surface, fix it by merging the polygons.
 <p align="center">

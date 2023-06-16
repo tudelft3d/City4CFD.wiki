@@ -11,4 +11,4 @@
   - [Aligning polygons and point clouds](Aligning-polygons-and-point-clouds)
   - [Where to find input data?](Where-to-find-input-data%3F)
 - [Tutorials](Tutorials)
-  - [Delfhsaven, Rotterdam, The Netherlands](delfshaven,-rotterdam,-the-netherlands)
+  - [Delfhsaven, Rotterdam, The Netherlands](Delfhsaven,-Rotterdam,-The-Netherlands)

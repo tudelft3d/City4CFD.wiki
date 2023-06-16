@@ -56,7 +56,10 @@ To import the buildings:
 </p>
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image5.png">
-</p>- Then select pand on the left pannel:
+</p>
+
+- Then select pand on the left pannel:
+
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image6.png">
 </p>
@@ -90,13 +93,16 @@ To import the other surfaces:
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image17.png">
 </p>
+
 - Important, if there is not CRS information for the water and vegetation you need to add it with double click on the layers. Otherwise they might not be sampled at all by the polygon. 
+
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image13.png">
 </p>
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image14.png">
 </p>
+
 - To check the leftmost southmost point and rightmost topmost point in your domain I used the coordinate capture from QGIS and the polygon with which I sampled the data.
 
 ### Merge polygons where necessary
@@ -108,11 +114,15 @@ To import the other surfaces:
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image19.png">
 </p>
+
 - Toggle editing, merge selected features.
+
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image20.png">
 </p>
+
 - You can also dissolve several of the polygons, but be careful, if then you cut your domain in City4CFD and the polygon might be eliminate. Just split it at the boundaries of your zone of interest. 
+
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image21.png">
 </p>

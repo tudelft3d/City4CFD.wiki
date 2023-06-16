@@ -32,6 +32,8 @@ For other types of surfaces:
 
 ## Reconstruct geometry
 
+### Set-up visualization and CRS
+
 In order to prepare all this data together to use in city4CFD we need to run a set of preprocessing steps within QGIS:
 
 - Open a map so you have proper visualization of the location of interest:
@@ -43,6 +45,9 @@ In order to prepare all this data together to use in city4CFD we need to run a s
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image3.png">
 </p>
+
+### Import footprint polygons:
+
 To import the buildings: 
 
 - Make a connection to 3DBAG:
@@ -58,12 +63,16 @@ To import the buildings:
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image7.png">
 </p>
+
 To import the other surfaces: 
 
 - From the data downloaded for other surfaces import for water and vegetation these two: waterdeel and begroeidterreindeel (see left pannel).
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image8.png">
 </p>
+
+### Sample a limited area for your simulation set-up:
+
 - Then we can sample using a scratch layer polygon in order to reduce the amount of data: 
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image9.png">
@@ -89,7 +98,10 @@ To import the other surfaces:
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image14.png">
 </p>
 - To check the leftmost southmost point and rightmost topmost point in your domain I used the coordinate capture from QGIS and the polygon with which I sampled the data.
-- When you have troubles with the water surface, fix it by merging the poligons.
+
+### Check the reconstruction and merge polygons where necessary (most times water surfaces):
+
+- When you have troubles with the water surface, fix it by merging the polygons.
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image18.png">
 </p>

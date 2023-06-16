@@ -1,7 +1,7 @@
-Data collection and preparation will differ from one country to another. That is why we created this tutorial page -- not only to show a typical City4CFD workflow, but also to go over nuances of specific datasets.
+Welcome to our tutorial page! We understand that data collection and preparation can be problematic, which is why we've created this section to showcase the City4CFD workflow and address the specific nuances of different datasets.
 
 Tutorials:
  - [Delfshaven, Rotterdam, The Netherlands](the-netherlands) - credits: [Clara Garcia-Sanchez](https://github.com/gsclara)
 
 
-Everyone is welcome to contribute. If you created your case with a City4CFD and want to share it, please let us know :)
+Everyone is welcome to contribute! If you created your case with City4CFD and want to share it, please let us know :)

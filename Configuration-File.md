@@ -74,7 +74,7 @@ This section of the documentation provides a walkthrough of the configuration fi
   "building_percentile": 90,
   "min_height": 2,                     // Optional - define the minimum allowed height for buildilng reconstruction
   "reconstruct_failed": false,         // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
-  "intersect_buildings_terrain": false // Optional - make buildings protrude through terrain
+  "intersect_buildings_terrain": false,// Optional - make buildings protrude through terrain
 
   "edge_max_len": 5,
 
@@ -257,7 +257,7 @@ The following arguments can/should be used in case BPGs are chosen for domain si
   "building_percentile": 90,
   "min_height": 2,                       // Optional - define the minimum allowed height for buildilng reconstruction
   "reconstruct_failed": false,           // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
-    "intersect_buildings_terrain": false // Optional - make buildings protrude through terrain
+    "intersect_buildings_terrain": false,// Optional - make buildings protrude through terrain
 
 
   "edge_max_len": 5,

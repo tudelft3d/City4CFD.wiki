@@ -58,7 +58,7 @@ To import the buildings:
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image5.png">
 </p>
 
-- Then select pand on the left pannel:
+- Then select pand on the left panel:
 
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image6.png">
@@ -69,7 +69,7 @@ To import the buildings:
 
 To import the other surfaces: 
 
-- From the data downloaded for other surfaces import for water and vegetation these two: waterdeel and begroeidterreindeel (see left pannel).
+- From the data downloaded for other surfaces import for water and vegetation these two: waterdeel and begroeidterreindeel (see left panel).
 <p align="center">
   <img width="700" src="https://github.com/tudelft3d/City4CFD/blob/main/docs/images/images_tutorial_delfshaven/image8.png">
 </p>

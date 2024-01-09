@@ -11,7 +11,7 @@ Please note that there are also data that are not freely available. Data quantit
 
 ## Point clouds
 
-Point clouds are less common than polygons. Some countries have released national datasets: [Wiki page national datasets](https://en.wikipedia.org/wiki/National_lidar_dataset).
+Point clouds are less common than polygons. Some countries have released national datasets: [Wiki page national datasets](https://en.wikipedia.org/wiki/National_lidar_dataset). For the Netherlands, a great resource for point clouds is [GeoTiles](https://geotiles.citg.tudelft.nl).
 
 If you have footprints with height/number of floors attribute and you just want to reconstruct the terrain, you can obtain a digital elevation model (DEM) and convert it to a point cloud with QGIS. Freely available DEM datasets include:
  - [Copernicus DEM](https://spacedata.copernicus.eu/web/cscda/dataset-details?articleId=394198) - 10m/30m/90m resolution, depending on the region; most of the Earth covered

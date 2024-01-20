@@ -38,17 +38,23 @@ This section of the documentation provides a walkthrough of the configuration fi
       "surface_percentile": 30               // Percentile of all points of the surface layer to set the height to, required if flatten_surface is true
     }
   ],
-  <a href="#imported-geometries">"import_geometries"</a> : [
+  <a href="#reconstruction-regions">"reconstruction_regions"</a> : [
+    {
+      "influence_region": 300,                // Radius, Polygon points, imported polygon, or null for BPG
+      "lod":   "1.2",  
+      "bpg_influence_region_extra": 0.,       // Optional - expand the influence region as 3*(max_dim + extra)
+      "import_advantage": false,              // Optional - whether imported or reconstructed take advantage in the region
+     }                        
+  ]
+  <a href="#imported-geometries">"import_geometries"</a> : {
     "path": "import_buildings/TUD_geometries.json",*
-    "advantage":   true,
     "true_height": true,
     "lod": "1.3",
     "refine": false                          // Optional - refine surface
-  ]
+  }
 
   <a href="#domain-dimensions">//-- Domain dimensions</a> 
   "point_of_interest": [85376, 446125],
-  "influence_region": 300,             // Radius, Polygon points, imported polygon, or null for BPG
   "domain_bnd":       null,            // Same as above
   "top_height":       300,             // Doesn't matter if BPG are used for domain size
   
@@ -70,10 +76,9 @@ This section of the documentation provides a walkthrough of the configuration fi
   },  
   "flat_terrain":     false,           // Optional - make terrain flat
 
-  "lod": "1.2",
   "building_percentile": 90,
   "min_height": 2,                     // Optional - define the minimum allowed height for buildilng reconstruction
-  "reconstruct_failed": false,         // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
+  "reconstruct_failed": false,         // Optional - reconstruct buildings at minimum height if the reconstruction fails
   "intersect_buildings_terrain": false,// Optional - make buildings protrude through terrain
 
   "edge_max_len": 5,
@@ -153,8 +158,7 @@ The following options are used for reconstruction using height information store
 
 ```avoid_bad_polys```: *default*: false; If true, non-[simple polygons](https://en.wikipedia.org/wiki/Simple_polygon) will not be imported. Otherwise, their import (and possible reconstruction) will be attempted. This could work, but it can also result in bad reconstructions and robustness issues
 
-```refine```: *default*: false; If true, refines (isotropically remeshes) building surfaces. It might introduce self-intersections
-
+```refine```: *default*: false; If true, refines (isotropically remeshes) reconstructed building surfaces. It might introduce self-intersections
 
 ### SurfaceLayer
 ```layer_name```: Name that will be used in the output file [*optional*]. If missing, layers will be named SurfaceLayer_1, SurfaceLayer_2, etc.
@@ -167,12 +171,47 @@ The following options are used for reconstruction using height information store
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
+## Reconstruction regions
+```
+ "reconstruction_regions" : [
+    {
+      "influence_region": 300,                // Radius, Polygon points, imported polygon, or null for BPG
+      "lod":   "1.2",  
+      "bpg_influence_region_extra": 0.,       // Optional - expand the influence region as 3*(max_dim + extra)
+      "import_advantage": false,              // Optional - whether imported or reconstructed take advantage in the region
+      "refine": false                         // Optional - refine surface
+     },
+     {
+       "influence_region": null,
+       "lod": "1.2"
+       ...
+     }                        
+  ]
+
+```
+
+```influence_region```: Dimensions of the influence region, can be defined in three ways:
+  - *Radius*: *type*: number; All buildings that are inside or on the border of a certain radius (in meters) from the point of interest are in the influence region
+  - *Polygon*: it can be set in two ways:
+    - *type:* string; path to the polygon manually defining the influence region, e.g.  
+       `"influence_region": "polygons/manualInflu.geojson"`
+    - *type:* array; manually defining polygon coordinates, e.g.  
+       `"influence_region": [[88200, 123400], [88300, 123400], [88300, 123500] [88200, 123500]]`
+  - *BPG*: *type*: null; Using [best practice guidelines](https://github.com/tudelft3d/City4CFD/wiki/Features#influence-region-and-domain-boundaries) to define influence region. Activate by setting to _null_, e.g. "influence_region": null
+
+```lod```: Level-of-detail of buildings. For now, only 1.2 is possible
+
+```bpg_influence_region_extra```: *default*: 0; BPG for influence region is `3*max_dim`. This expands it  with `3*(max_dim + extra)`. Can be useful when multiple reconstruction regions are used
+
+```import_advantage```: *default:* true; whether imported buildings take precedence over reconstructed ones in that specific region
+ 
+<p align="right">(<a href="#top">back to top</a>)</p>
+
 ## Imported geometries
 
 ```
   "import_geometries" : [
     "path": "import_buildings/TUD_geometries.json",
-    "advantage":   true,
     "true_height": true,
     "lod": "1.3",
     "refine": false                        // Optional - refine surface
@@ -180,8 +219,6 @@ The following options are used for reconstruction using height information store
 ```
 
 Imported geometries should have one distinctive bottom surface that can be detected as footprint. CityJSON format should have _GroundSurface_ semantic information. Accepted formats are CityJSON, OBJ, STL, PLY, VTP, and OFF.
-
-```advantage```: *default:* true; whether imported buildings take precedence over reconstructed ones
 
 ```true_height```: *default* true; true if the height is set as a height above sea level, false if building height is relative to ground height
 
@@ -194,7 +231,6 @@ Imported geometries should have one distinctive bottom surface that can be detec
 ## Domain dimensions
 ```
   "point_of_interest": [85376, 446125],
-  "influence_region": 300,            // Radius, Polygon points, imported polygon, or null for BPG
   "domain_bnd":       null,           // Same as above
   "top_height":       300,            // Doesn't matter if BPG are used for domain size
   
@@ -210,15 +246,6 @@ Imported geometries should have one distinctive bottom surface that can be detec
   ```
 
 ```point_of_interest```: Central point of the simulation. All points are translated by these coordinates. It must fall in a building polygon if using BPGs for influence region/domain boundaries
-
-```influence_region```: Dimensions of the influence region, can be defined in three ways:
-  - *Radius*: *type*: number; All buildings that are inside or on the border of a certain radius (in meters) from the point of interest are in the influence region
-  - *Polygon*: it can be set in two ways:
-    - *type:* string; path to the polygon manually defining the influence region, e.g.  
-       `"influence_region": "polygons/manualInflu.geojson"`
-    - *type:* array; manually defining polygon coordinates, e.g.  
-       `"influence_region": [[88200, 123400], [88300, 123400], [88300, 123500] [88200, 123500]]`
-  - *BPG*: *type*: null; Using [best practice guidelines](https://github.com/tudelft3d/City4CFD/wiki/Features#influence-region-and-domain-boundaries) to define influence region. Activate by setting to _null_, e.g. "influence_region": null
 
 ```domain_bnd```: Domain dimensions, can be defined in the same three ways as the influence region
 
@@ -253,7 +280,6 @@ The following arguments can/should be used in case BPGs are chosen for domain si
   },
   "flat_terrain":     false,             // Optional - make terrain flat
 
-  "lod": "1.2",
   "building_percentile": 90,
   "min_height": 2,                       // Optional - define the minimum allowed height for buildilng reconstruction
   "reconstruct_failed": false,           // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
@@ -272,8 +298,6 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 ```terrain_thinning```: Percentage of randomly removed points from the point cloud [*optional*]
 
 ```flat_terrain```:  *default*: false; Make terrain flat at height 0
-
-```lod```: Level-of-detail of buildings. For now, only 1.2 is possible
 
 ```building_percentile```: Percentile of building heights from the point cloud that is being used as building height
 

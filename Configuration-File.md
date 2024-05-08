@@ -41,9 +41,14 @@ This section of the documentation provides a walkthrough of the configuration fi
   <a href="#reconstruction-regions">"reconstruction_regions"</a> : [
     {
       "influence_region": 300,                // Radius, Polygon points, imported polygon, or null for BPG
-      "lod":   "1.2",  
+      "lod":   "2.2",                         // LoD1.2, 1.3, or 2.2
+      "complexity_factor": 0.6,               // Graph cut optimisation bias for LoD1.3 and LoD2.2, required if those LoDs are chosen
+      "lod13_step_height": 2,                 // Optional - choose LoD1.3 minimum step height between roof faces in m
+      "validate":          false,             // Optional - do the geometric validity check and report on invalid buildings
+      "enforce_validity":  "lod1.2",          // Optional - fall back to LoD1.2 reconstruction or surface wrap in case the geometric validity check fails
+      "skip_gap_closing": false,              // Optional - skip open border check and simple gap closing in LoD1.3 and LoD2.2 reconstruction
       "bpg_influence_region_extra": 0.,       // Optional - expand the influence region as 3*(max_dim + extra)
-      "import_advantage": false,              // Optional - whether imported or reconstructed take advantage in the region
+      "import_advantage": false               // Optional - whether imported or reconstructed take advantage in the region
      }                        
   ]
   <a href="#imported-geometries">"import_geometries"</a> : {
@@ -176,10 +181,14 @@ The following options are used for reconstruction using height information store
  "reconstruction_regions" : [
     {
       "influence_region": 300,                // Radius, Polygon points, imported polygon, or null for BPG
-      "lod":   "1.2",  
+      "lod":   "2.2",                         // LoD1.2, 1.3, or 2.2
+      "complexity_factor": 0.6,               // Graph cut optimisation bias for LoD1.3 and LoD2.2, required if those LoDs are chosen
+      "lod13_step_height": 2,                 // Optional - choose LoD1.3 minimum step height between roof faces in m
+      "validate":          false,             // Optional - do the geometric validity check and report on invalid buildings
+      "enforce_validity":  "lod1.2",          // Optional - fall back to LoD1.2 reconstruction or surface wrap in case the geometric validity check fails
+      "skip_gap_closing": false,              // Optional - skip open border check and simple gap closing in LoD1.3 and LoD2.2 reconstruction
       "bpg_influence_region_extra": 0.,       // Optional - expand the influence region as 3*(max_dim + extra)
-      "import_advantage": false,              // Optional - whether imported or reconstructed take advantage in the region
-      "refine": false                         // Optional - refine surface
+      "import_advantage": false               // Optional - whether imported or reconstructed take advantage in the region
      },
      {
        "influence_region": null,
@@ -199,11 +208,21 @@ The following options are used for reconstruction using height information store
        `"influence_region": [[88200, 123400], [88300, 123400], [88300, 123500] [88200, 123500]]`
   - *BPG*: *type*: null; Using [best practice guidelines](https://github.com/tudelft3d/City4CFD/wiki/Features#influence-region-and-domain-boundaries) to define influence region. Activate by setting to _null_, e.g. "influence_region": null
 
-```lod```: Level-of-detail of buildings. For now, only 1.2 is possible
+```lod```: Level-of-detail of buildings. Option between LoD1.2 (polygon extrusion), LoD1.3 (multiple flat roof surfaces), LoD2.2 (slanted roofs)
+
+```complexity_factor```: Graph cut optimisation bias in case of LoD1.3 and LoD2.2 reconstruction that controls output geometry complexity. Values from 0 (least complex geometry) to 1 (most complex geometry)
+
+```lod13_step_height```: *default*: 2; Controls the minimum allowed step height between two roof surfaces in LoD1.3 reconstruction
+
+```validate```: *default*: false; Do the geometry validity check on LoD1.3 and LoD2.2 reconstruction and report invalid buildings to log
+
+```enforce_validity```: Fallbacks in case LoD1.3 and LoD2.2 reconstructions results in geometrically invalid buildings. Available fallbacks are "surface_wrap" (alpha wrapping) and "lod1.2" (reconstruction in valid LoD1.2)   [*optional*]
+
+```skip_gap_closing```: *default*: false; Skip the simple open border check and closing at the end of LoD1.3 and LoD2.2 reconstruction
 
 ```bpg_influence_region_extra```: *default*: 0; BPG for influence region is `3*max_dim`. This expands it  with `3*(max_dim + extra)`. Can be useful when multiple reconstruction regions are used
 
-```import_advantage```: *default:* true; whether imported buildings take precedence over reconstructed ones in that specific region
+```import_advantage```: *default:* true; Whether imported buildings take precedence over reconstructed ones in that specific region
  
 <p align="right">(<a href="#top">back to top</a>)</p>
 

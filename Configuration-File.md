@@ -214,9 +214,9 @@ The following options are used for reconstruction using height information store
 
 ```lod13_step_height```: *default*: 2; Controls the minimum allowed step height between two roof surfaces in LoD1.3 reconstruction
 
-```validate```: *default*: false; Do the geometry validity check on LoD1.3 and LoD2.2 reconstruction and report invalid buildings to log
+```validate```: *default*: false; Do the geometry validity check on LoD1.3 and LoD2.2 reconstruction and report invalid buildings to log. [Check here](https://val3dity.readthedocs.io/en/2.2.0/errors/) for error codes.
 
-```enforce_validity```: Fallbacks in case LoD1.3 and LoD2.2 reconstructions results in geometrically invalid buildings. Available fallbacks are "surface_wrap" (alpha wrapping) and "lod1.2" (reconstruction in valid LoD1.2)   [*optional*]
+```enforce_validity```: Fallbacks in case LoD1.3 and LoD2.2 reconstructions results in geometrically invalid buildings. Available fallbacks are ```"surface_wrap"``` (alpha wrapping) and ```"lod1.2"``` (reconstruction in valid LoD1.2)   [*optional*]
 
 ```skip_gap_closing```: *default*: false; Skip the simple open border check and closing at the end of LoD1.3 and LoD2.2 reconstruction
 

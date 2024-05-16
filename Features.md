@@ -34,11 +34,9 @@ Buildings are seamlessly integrated into the terrain, leaving no gaps at their i
 
 We integrated the geometry validator [val3dity](https://github.com/tudelft3d/val3dity) to check the geometric validity of buildings.
 The parameter ```check_validity``` reports invalid buildings to the log file, [check here](https://val3dity.readthedocs.io/en/2.2.0/errors/) for error codes.
-If the geometric validity is necessary, you can use the ```enforce_validity``` to fall back to LoD1.2 reconstruction or surface wrapping. You can control the resolution of surface wrap using the ```relative_alpha``` and ```relative_offset``` parameters. Notice that surface wrapping results in the following effect at concave edges:
+If the geometric validity is necessary, you can use the ```enforce_validity``` to fall back to LoD1.2 reconstruction or surface wrapping. You can control the resolution of surface wrap using the ```relative_alpha``` and ```relative_offset``` parameters. You can read more about these parameters [here](https://doc.cgal.org/latest/Alpha_wrap_3/index.html) and use [wrapwrap](https://github.com/ipadjen/wrapwrap) tool to find desired parameters. Notice that surface wrapping results in the following effect at concave edges:
 
 ```PIC```
-
-You can test standalone surface wrapping to find desired parameters with [wrapwrap](https://github.com/ipadjen/wrapwrap) tool.
 
 Read more about the LoD1.3 and LoD2.2 reconstruction workflow in [the upcoming publication]()
 

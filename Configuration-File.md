@@ -46,9 +46,11 @@ This section of the documentation provides a walkthrough of the configuration fi
       "lod13_step_height": 2,                 // Optional - choose LoD1.3 minimum step height between roof faces in m
       "validate":          false,             // Optional - do the geometric validity check and report on invalid buildings
       "enforce_validity":  "lod1.2",          // Optional - fall back to LoD1.2 reconstruction or surface wrap in case the geometric validity check fails
-      "skip_gap_closing": false,              // Optional - skip open border check and simple gap closing in LoD1.3 and LoD2.2 reconstruction
+      "relative_alpha": 500,                  // Required when "enforce_validity": "surface_wrap"
+      "relative_offset": 1200,                // Required when "enforce_validity": "surface_wrap"
+      "skip_gap_closing":  false,             // Optional - skip open border check and simple gap closing in LoD1.3 and LoD2.2 reconstruction
       "bpg_influence_region_extra": 0.,       // Optional - expand the influence region as 3*(max_dim + extra)
-      "import_advantage": false               // Optional - whether imported or reconstructed take advantage in the region
+      "import_advantage":  false              // Optional - whether imported or reconstructed take advantage in the region
      }                        
   ]
   <a href="#imported-geometries">"import_geometries"</a> : {
@@ -186,7 +188,9 @@ The following options are used for reconstruction using height information store
       "lod13_step_height": 2,                 // Optional - choose LoD1.3 minimum step height between roof faces in m
       "validate":          false,             // Optional - do the geometric validity check and report on invalid buildings
       "enforce_validity":  "lod1.2",          // Optional - fall back to LoD1.2 reconstruction or surface wrap in case the geometric validity check fails
-      "skip_gap_closing": false,              // Optional - skip open border check and simple gap closing in LoD1.3 and LoD2.2 reconstruction
+      "relative_alpha": 500,                  // Required when "enforce_validity": "surface_wrap"
+      "relative_offset": 1200,                // Required when "enforce_validity": "surface_wrap"
+      "skip_gap_closing":  false,             // Optional - skip open border check and simple gap closing in LoD1.3 and LoD2.2 reconstruction
       "bpg_influence_region_extra": 0.,       // Optional - expand the influence region as 3*(max_dim + extra)
       "import_advantage": false               // Optional - whether imported or reconstructed take advantage in the region
      },
@@ -217,6 +221,10 @@ The following options are used for reconstruction using height information store
 ```validate```: *default*: false; Do the geometry validity check on LoD1.3 and LoD2.2 reconstruction and report invalid buildings to log. [Check here](https://val3dity.readthedocs.io/en/2.2.0/errors/) for error codes.
 
 ```enforce_validity```: Fallbacks in case LoD1.3 and LoD2.2 reconstructions results in geometrically invalid buildings. Available fallbacks are ```"surface_wrap"``` (alpha wrapping) and ```"lod1.2"``` (reconstruction in valid LoD1.2)   [*optional*]
+
+```relative_alpha```: Surface wrapping parameter, required when ```"enforce_validity": "surface_wrap```
+
+```relative_offset```: Surface wrapping parameter, required when ```"enforce_validity": "surface_wrap```
 
 ```skip_gap_closing```: *default*: false; Skip the simple open border check and closing at the end of LoD1.3 and LoD2.2 reconstruction
 

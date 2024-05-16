@@ -1,13 +1,13 @@
 The requirements for point clouds are the following:
 - They must be in LAS/LAZ, TXT/XYZ, or PLY format
-- Buildings and terrain are separated into different files. We advise on how to prepare the data below
+- Buildings and terrain are classified and separated into different files. We advise on how to prepare the data below
 
 Point clouds are typically stored in a LAS/LAZ format and you can use our point cloud preparation tool to extract the ground and building points. To examine the point cloud, we suggest you use [CloudCompare](https://www.danielgm.net/cc/), an open-source point cloud manipulation project and we offer information on preparing a point cloud with it. Alternatively, you can load LAZ/LAS files directly into QGIS.
 
 ## Automatic preparation
 The point cloud preparation tool can extract points in two ways, depending on whether the point cloud is already classified or not:
 - If the point cloud is classified, you can extract ground/water and building classes directly. According to the LAS standard, the ground and water classes are 2 and 9, respectively, whereas the building class is number 6.
-- If the point is not classified, the tool can apply the Cloth Simulation Filter (CSF) to separate ground and non-ground points. The success of the CSF depends on the topology of the region in question, so for the best results, we advise to have a properly classified point cloud.
+- If the point is not classified, the tool can apply the Cloth Simulation Filter (CSF) to separate ground and non-ground points. The success of the CSF depends on the topology of the region in question, so for the best results, we advise to have a properly classified point cloud. This is very important for LoD1.3 and LoD2.2 reconstruction.
 
 The tool is compiled as a separate executable in the project. If you compiled the code yourself, you can find it in the following path:
 ```$build_folder/tools/point_cloud_preparation/city4cfd_pcprep```. For other methods of installation, you can directly run the executable with the JSON configuration file as the input, e.g.
@@ -57,7 +57,7 @@ If either ```ground_classes``` or ```building_classes``` arguments are missing, 
 
 ### Thinning
 
-As we already mentioned, point clouds can get very dense, hence we need to remove some of the points for efficiency reasons. A rule of thumb is to keep the number of points up to a few million for a district level, but this number can vary on a case-by-case basis. The process of removal of points is referred to as _thinning_. You should use random thinning for building points, while space-based thinning can result in uniform terrain triangulation, should isotropic terrain triangulation be your goal. In CloudCompare, you perform _subsampling_ of the point cloud to extract thinned points. Access it through **Edit** &#8594; **Subsample**.
+As we already mentioned, point clouds can get very dense, hence we need to remove some of the points for efficiency reasons. A rule of thumb is have a 1 terrain point per m^2, but this number can vary on a case-by-case basis. The number of building points depends on the targeted LoD. In case of LoD2.2 and LoD1.3, we suggest to use as many points as they fit in memory, whereas for LoD1.2 less points can be used. The process of removal of points is referred to as _thinning_. You should use random thinning for building points, while space-based thinning can result in uniform terrain triangulation, should isotropic terrain triangulation be your goal. In CloudCompare, you perform _subsampling_ of the point cloud to extract thinned points. Access it through **Edit** &#8594; **Subsample**.
 
 Please note that City4CFD also has random thinning implemented as part of the workflow. The intention of this is to speed up the reconstruction during the initial setup iterations.
 

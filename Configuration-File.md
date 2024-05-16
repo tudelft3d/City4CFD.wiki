@@ -222,9 +222,9 @@ The following options are used for reconstruction using height information store
 
 ```enforce_validity```: Fallbacks in case LoD1.3 and LoD2.2 reconstructions results in geometrically invalid buildings. Available fallbacks are ```"surface_wrap"``` (alpha wrapping) and ```"lod1.2"``` (reconstruction in valid LoD1.2)   [*optional*]
 
-```relative_alpha```: Surface wrapping parameter, required when ```"enforce_validity": "surface_wrap```
+```relative_alpha```: Surface wrapping parameter, required when ```"enforce_validity": "surface_wrap"```
 
-```relative_offset```: Surface wrapping parameter, required when ```"enforce_validity": "surface_wrap```
+```relative_offset```: Surface wrapping parameter, required when ```"enforce_validity": "surface_wrap"```
 
 ```skip_gap_closing```: *default*: false; Skip the simple open border check and closing at the end of LoD1.3 and LoD2.2 reconstruction
 

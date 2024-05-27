@@ -7,9 +7,59 @@ In case your polygons do not meet the criteria, we suggest you use [QGIS](https:
 
 You might have to adjust the [Coordinate Reference System (CRS)](https://www.youtube.com/watch?v=bVi7dCBu1hU) to get a better representation of your polygons. Especially in the case when a point cloud is present, you should compare whether polygons and the point cloud are using the same CRS.
 
-Below you can find some information on handling polygons in QGIS. If you are just getting started, check some of the [beginner tutorials](https://opensourceoptions.com/blog/qgis-tutorial-for-beginners/).
+## Polygon generalisation
+In case you would like to make your urban scenario simpler, you can use our ```polyprep``` tool [link here todo]() for some simple operations.
+
+The tool can merge polygons that are close within a certain threshold (buffer size), remove holes, simplify polygon lines using the [Ramer–Douglas–Peucker](https://en.wikipedia.org/wiki/Ramer–Douglas–Peucker_algorithm) simplification algorithm. If the polygons are merged, it transfers the properties of a polygon with a largest area.
+
+To install the tool, install the requirements listed in /tools/polyprep folder of the repo:
+
+```
+pip install -r requirements.txt
+```
+
+Do not forget to use a virtual environment.
+
+Use the tool as follows:
+
+```
+python polyprep.py input_geojson output_geojson buffer_size --optional_arg
+```
+
+Example outputs:
+```
+python polyprep.py intput.geojson simplified.geojson 1.0 --simplify_tol 0.1
+```
+<p align="left">
+  <img width="700" alt="polyprep_1" src="https://github.com/ipadjen/City4CFD-priv/assets/49401914/11b15b9e-49c7-42c4-af58-73097a8b7bf0">
+</p>
+
+
+```
+python polyprep.py intput.geojson simplified.geojson 1.0 --remove_holes 2 --simplify_tol 0.1
+```
+<p align="left">
+  <img width="700" alt="polyprep_2" src="https://github.com/ipadjen/City4CFD-priv/assets/49401914/aeab0fa4-474a-4324-a5f6-25d78052b787">
+</p>
+
+
+The list of arguments is as follows:
+
+```buffer_size```: distance by which all the polygons are inflated before merging.
+
+```--remove_holes```: 0, 1, or 2; 0 - no removal, 1 - removes holes before merging, 2 - removes additional holes that might be created by merging
+
+```--simplify_tol```: float, suggestion: start with 0.1 and increase by 0.2 to 0.5; it's a tolerance parameter of the [Ramer–Douglas–Peucker](https://en.wikipedia.org/wiki/Ramer–Douglas–Peucker_algorithm) simplification algorithm.
+
+```--convex_hull```: this argument extracts the [convex hull](https://en.wikipedia.org/wiki/Convex_hull) of every building polygon, additionally simplifying the urban scenario.
+
+
+Please note that polygon simplification can result in an undefined behaviour of LoD2.2 and LoD1.3 reconstruction.
+
 
 ## Polygon splitting and merging
+
+Below you can find some information on handling polygons in QGIS. If you are just getting started, check some of the [beginner tutorials](https://opensourceoptions.com/blog/qgis-tutorial-for-beginners/).
 
 **Polygon splitting** can be used to aid reconstruction when there are considerable height differences in a single polygon. Take for example this building, its polygon, and the LoD1.2 reconstruction of the building.
 

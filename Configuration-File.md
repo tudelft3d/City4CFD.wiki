@@ -85,6 +85,7 @@ This section of the documentation provides a walkthrough of the configuration fi
 
   "building_percentile": 90,
   "min_height": 2,                     // Optional - define the minimum allowed height for buildilng reconstruction
+  "min_area": 50,                      // Optional - define the minimum allowed floorplan area for buildilng reconstruction
   "reconstruct_failed": false,         // Optional - reconstruct buildings at minimum height if the reconstruction fails
   "intersect_buildings_terrain": false,// Optional - make buildings protrude through terrain
 
@@ -309,6 +310,7 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 
   "building_percentile": 90,
   "min_height": 2,                       // Optional - define the minimum allowed height for buildilng reconstruction
+  "min_area": 50,                        // Optional - define the minimum allowed floorplan area for buildilng reconstruction
   "reconstruct_failed": false,           // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
     "intersect_buildings_terrain": false,// Optional - make buildings protrude through terrain
 
@@ -329,6 +331,8 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 ```building_percentile```: Percentile of building heights from the point cloud that is being used as building height
 
 ```min_height```: *default*: 2; Minimum height for building reconstruction. Lower buildings will reconstruct at that height [*optional*]
+
+```min_area": 50```: Minimum allowed floorplan area for building reconstruction. Smaller buildings will be skipped [*optional*]
 
 ```reconstruct_failed```: If true, reconstruct buildings that failed reconstruction (e.g. missing points) at minimum height [*optional*]
 

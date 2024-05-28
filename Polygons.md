@@ -56,6 +56,7 @@ The list of arguments is as follows:
 
 Please note that polygon simplification can result in an undefined behaviour of LoD2.2 and LoD1.3 reconstruction.
 
+<p align="right">(<a href="#top">back to top</a>)</p>
 
 ## Polygon splitting and merging
 

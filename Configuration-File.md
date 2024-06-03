@@ -215,7 +215,7 @@ The following options are used for reconstruction using height information store
 
 ```lod```: Level-of-detail of buildings. Option between LoD1.2 (polygon extrusion), LoD1.3 (multiple flat roof surfaces), LoD2.2 (slanted roofs)
 
-```complexity_factor```: Graph cut optimisation bias in case of LoD1.3 and LoD2.2 reconstruction that controls output geometry complexity. Values from 0 (least complex geometry) to 1 (most complex geometry)
+```complexity_factor```: *default*: 0.5; Graph cut optimisation bias in case of LoD1.3 and LoD2.2 reconstruction that controls output geometry complexity. Values from 0 (least complex geometry) to 1 (most complex geometry)
 
 ```lod13_step_height```: *default*: 2; Controls the minimum allowed step height between two roof surfaces in LoD1.3 reconstruction
 

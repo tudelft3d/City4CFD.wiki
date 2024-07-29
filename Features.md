@@ -43,7 +43,7 @@ The parameter ```check_validity``` reports invalid buildings to the log file, [c
 If the geometric validity is necessary, you can use the ```enforce_validity``` to fall back to LoD1.2 reconstruction or surface wrapping (check [configuration file](https://github.com/tudelft3d/City4CFD/wiki/Configuration-File) for details. You can control the resolution of surface wrap using the ```relative_alpha``` and ```relative_offset``` parameters. You can read more about these parameters [here](https://doc.cgal.org/latest/Alpha_wrap_3/index.html) and use [wrapwrap](https://github.com/ipadjen/wrapwrap) tool to find desired parameters. Notice that surface wrapping results in the following effect at concave edges:
 
 <p align="center">
-  <img src="https://github.com/ipadjen/City4CFD-priv/assets/49401914/d4036552-7e13-4f3e-a6f5-7c0cd553bb52" width=30%>
+  <img src="https://github.com/user-attachments/assets/157bb3c9-e204-475f-9e3d-0b6cb6d84b4a" width=30%>
 </p>
 
 
@@ -120,9 +120,8 @@ The third method uses BPGs to automatically define the influence region and doma
 You can create multiple reconstruction regions, each with different settings. For example, you can set the first region with LoD2.2 and a high complexity parameter for the buildings, the second with LoD2.2 a low complexity parameter that extends further out of the first region, and then third region with LoD1.2 reconstruction, again further away from the second region. Regions are relative to the point of interest:
 
 <p align="center">
-  <img src="https://github.com/ipadjen/City4CFD-priv/assets/49401914/2e1df417-c4fc-4b14-b289-f2eff2167b67" width=50%>
+  <img src="https://github.com/user-attachments/assets/3b96007d-ddc9-4135-b373-c9ffbccfa285" width=50%>
 </p>
-
 
 In the example above, the first region was reconstructed with the radius of 500 m and the complexity factor 0.7, the second region was reconstructed using a 1000 m radius and the complexity factor 0.3, and the third region was reconstructed using the manually defined polygon in LoD1.2. The reconstruction part of the file for the example above looks like this:
 
@@ -146,7 +145,7 @@ In the example above, the first region was reconstructed with the radius of 500 
 ```
 The output geometry is shown below (left) with a detail outlining the border between LoD2.2 and LoD1.3 (right):
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/157bb3c9-e204-475f-9e3d-0b6cb6d84b4a" width=90%>
+  <img src="https://github.com/user-attachments/assets/ac797533-5271-4e2e-a1fb-e4e8d0861a8f" width=90%>
 </p>
 
 <p align="right">(<a href="#top">back to top</a>)</p>

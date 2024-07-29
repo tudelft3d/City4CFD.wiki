@@ -31,17 +31,15 @@ Example outputs:
 python polyprep.py intput.geojson simplified.geojson 1.0 --simplify_tol 0.1
 ```
 <p align="left">
-  <img width="700" alt="polyprep_1" src="https://github.com/ipadjen/City4CFD-priv/assets/49401914/11b15b9e-49c7-42c4-af58-73097a8b7bf0">
+  <img width="700" alt="polyprep_1" src="https://github.com/user-attachments/assets/e3d04f08-a411-4f97-85a4-403ca72e228b">
 </p>
-
 
 ```
 python polyprep.py intput.geojson simplified.geojson 1.0 --remove_holes 2 --simplify_tol 0.1
 ```
 <p align="left">
-  <img width="700" alt="polyprep_2" src="https://github.com/ipadjen/City4CFD-priv/assets/49401914/aeab0fa4-474a-4324-a5f6-25d78052b787">
+  <img width="700" alt="polyprep_2" src="https://github.com/user-attachments/assets/98ef1cd2-b8c5-4438-ab0a-33f0a5f13853">
 </p>
-
 
 The list of arguments is as follows:
 

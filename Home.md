@@ -1,4 +1,5 @@
-<img width="600" alt="reconstructed" src="https://github.com/ipadjen/City4CFD-priv/assets/49401914/5752a1e9-0ceb-4510-bc00-a6c3e7ab3f0c">
+<img width="600" alt="reconstructed" src="https://github.com/user-attachments/assets/3571d4ec-b1fc-4ee9-ac8f-6f8101dc342a">
+
 
 Generating geometries for microscale computational wind engineering simulations is a tedious task for academic and application purposes alike. Researchers and engineers often have to rely on existing 3D geometries which were not made with computational fluid dynamics in mind, leading to a mainly manual and time-consuming task of geometry preparation.
 

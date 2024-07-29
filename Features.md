@@ -47,7 +47,7 @@ If the geometric validity is necessary, you can use the ```enforce_validity``` t
 </p>
 
 
-Read more about the LoD1.3 and LoD2.2 reconstruction workflow in [todo soon]().
+An upcoming publication will explain the LoD1.3 and LoD2.2 reconstruction in detail.
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 

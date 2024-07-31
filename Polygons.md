@@ -8,7 +8,7 @@ In case your polygons do not meet the criteria, we suggest you use [QGIS](https:
 You might have to adjust the [Coordinate Reference System (CRS)](https://www.youtube.com/watch?v=bVi7dCBu1hU) to get a better representation of your polygons. Especially in the case when a point cloud is present, you should compare whether polygons and the point cloud are using the same CRS.
 
 ## Polygon generalisation
-In case you would like to make your urban scenario simpler, you can use our ```polyprep``` tool [link here todo]() for some simple operations.
+In case you would like to make your urban scenario simpler, you can use our ```polyprep``` tool (located [here](https://github.com/tudelft3d/City4CFD/tree/main/tools/polyprep) in the repo) for some simple operations.
 
 The tool can merge polygons that are close within a certain threshold (buffer size), remove holes, simplify polygon lines using the [Ramer–Douglas–Peucker](https://en.wikipedia.org/wiki/Ramer–Douglas–Peucker_algorithm) simplification algorithm. If the polygons are merged, it transfers the properties of a polygon with a largest area.
 

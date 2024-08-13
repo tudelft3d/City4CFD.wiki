@@ -12,8 +12,8 @@ This software is developed by the [3D Geoinformation Research Group](https://3d.
 
 - [City4CFD](Home)
 - [[Features]]
-  - [Terrain](Features#terrain)
   - [Buildings](Features#buildings)
+  - [Terrain](Features#terrain)
   - [Surface layers](Features#surface-layers)
   - [Influence region and domain boundaries](Features#influence-region-and-domain-boundaries)
 - [Configuration File](Configuration-File)

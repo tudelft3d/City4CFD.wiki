@@ -117,7 +117,7 @@ las2las64 -i out.laz -keep_every_nth 10 -keep_class 2 9 -o terrain.laz
 
 Extract building point cloud after thinning it by keeping every 2nd point in the point cloud
 ```
-las2las -i out.laz -keep_every_nth 2 -keep_class 6 -o buildings.laz
+las2las64 -i out.laz -keep_every_nth 2 -keep_class 6 -o buildings.laz
 ```
 
 *Unclassified Point Clouds*

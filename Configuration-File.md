@@ -22,7 +22,7 @@ This section of the documentation provides a walkthrough of the configuration fi
       "floor_height": 3,                     // Floor height, required if 'floor_attribute' is defined
       "height_attribute_advantage": false,   // In case height attribute takes precedence over other reconstruction from point cloud
       "avoid_bad_polys": false,              // Optional - ignore or try to reconstruct problematic (non-simple) polygons
-      "refine": false                        // Optional - refine surface
+      "refine": false                        // Optional - remesh isotropic surface 
     },
     {
       "type": "SurfaceLayer",

@@ -316,8 +316,6 @@ The following arguments can/should be used in case BPGs are chosen for domain si
   "intersect_buildings_terrain": false,// Optional - make buildings protrude through terrain
   "remove_bottom": false,              // Optional - remove bottom surfaces at the intersection of buildings and terrain
 
-
-
   "edge_max_len": 5,
 ```
 

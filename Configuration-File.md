@@ -88,6 +88,7 @@ This section of the documentation provides a walkthrough of the configuration fi
   "min_area": 50,                      // Optional - define the minimum allowed floorplan area for buildilng reconstruction
   "reconstruct_failed": false,         // Optional - reconstruct buildings at minimum height if the reconstruction fails
   "intersect_buildings_terrain": false,// Optional - make buildings protrude through terrain
+  "remove_bottom": false,              // Optional - remove bottom surfaces at the intersection of buildings and terrain
 
   "edge_max_len": 5,
 

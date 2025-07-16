@@ -313,7 +313,9 @@ The following arguments can/should be used in case BPGs are chosen for domain si
   "min_height": 2,                       // Optional - define the minimum allowed height for buildilng reconstruction
   "min_area": 50,                        // Optional - define the minimum allowed floorplan area for buildilng reconstruction
   "reconstruct_failed": false,           // Optional - reconstruct buildings at minimum height if the reconstruction fails for some reason
-    "intersect_buildings_terrain": false,// Optional - make buildings protrude through terrain
+  "intersect_buildings_terrain": false,// Optional - make buildings protrude through terrain
+  "remove_bottom": false,              // Optional - remove bottom surfaces at the intersection of buildings and terrain
+
 
 
   "edge_max_len": 5,
@@ -338,6 +340,8 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 ```reconstruct_failed```: If true, reconstruct buildings that failed reconstruction (e.g. missing points) at minimum height [*optional*]
 
 ```intersect_buildings_terrain```: If true, buildings will intersect terrain instead of being adjacent to it [*optional*]
+
+```remove_bottom```: If true, all faces at the intersection of terrain and buildings will be removed [*optional*]. It works good when the terrain resolution is similar to building edge length (edge_max_length vs terrain horizontal resolution), however there is no guarantee that there won't be (small) openings at the intersection of buildings and terrain.
 
 ```edge_max_len```: Polygon edges longer than the prescribed threshold are shortened. This avoids abrupt jumps in polygon-terrain interpolation
 

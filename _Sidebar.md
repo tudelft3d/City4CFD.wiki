@@ -3,7 +3,7 @@
   - [Buildings](Features#buildings)
   - [Terrain](Features#terrain)
   - [Surface layers](Features#surface-layers)
-  - [Influence region and domain boundaries](Features#reconstruction-regions-and-domain-boundaries)
+  - [Reconstruction regions and domain boundaries](Features#reconstruction-regions-and-domain-boundaries)
 - [Configuration File](Configuration-File)
 - [Input Data](Input-Data)
   - [Polygons](Polygons)

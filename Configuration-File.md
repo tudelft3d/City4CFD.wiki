@@ -260,7 +260,7 @@ Imported geometries should have one distinctive bottom surface that can be detec
 ## Domain dimensions
 ```
   "point_of_interest": [85376, 446125],
-  "domain_bnd":       null,           // Same as above
+  "domain_bnd":       null,           // Radius, Polygon points, imported polygon, or null for BPG
   "top_height":       300,            // Doesn't matter if BPG are used for domain size
   
 

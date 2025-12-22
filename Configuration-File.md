@@ -82,7 +82,7 @@ This section of the documentation provides a walkthrough of the configuration fi
     "max_pts": 250000                  //            number of points after optimized thinning for smoothing 
   },  
   "flat_terrain":     false,           // Optional - make terrain flat
-  "flat_terrain_elevation": 100        // Optional - define elevation of the flat terrain
+  "flat_terrain_elevation": 100,       // Optional - define elevation of the flat terrain
 
   "building_percentile": 90,
   "min_height": 2,                     // Optional - define the minimum allowed height for buildilng reconstruction
@@ -309,7 +309,7 @@ The following arguments can/should be used in case BPGs are chosen for domain si
     "max_pts": 250000                    //            number of points after optimized thinning for smoothing 
   },
   "flat_terrain":     false,             // Optional - make terrain flat
-  "flat_terrain_elevation": 100          // Optional - define elevation of the flat terrain
+  "flat_terrain_elevation": 100,         // Optional - define elevation of the flat terrain
 
   "building_percentile": 90,
   "min_height": 2,                       // Optional - define the minimum allowed height for buildilng reconstruction

@@ -82,6 +82,7 @@ This section of the documentation provides a walkthrough of the configuration fi
     "max_pts": 250000                  //            number of points after optimized thinning for smoothing 
   },  
   "flat_terrain":     false,           // Optional - make terrain flat
+  "flat_terrain_elevation": 100        // Optional - define elevation of the flat terrain
 
   "building_percentile": 90,
   "min_height": 2,                     // Optional - define the minimum allowed height for buildilng reconstruction
@@ -308,6 +309,7 @@ The following arguments can/should be used in case BPGs are chosen for domain si
     "max_pts": 250000                    //            number of points after optimized thinning for smoothing 
   },
   "flat_terrain":     false,             // Optional - make terrain flat
+  "flat_terrain_elevation": 100          // Optional - define elevation of the flat terrain
 
   "building_percentile": 90,
   "min_height": 2,                       // Optional - define the minimum allowed height for buildilng reconstruction
@@ -327,7 +329,9 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 
 ```terrain_thinning```: Percentage of randomly removed points from the point cloud [*optional*]
 
-```flat_terrain```:  *default*: false; Make terrain flat at height 0
+```flat_terrain```:  *default*: false; Make terrain flat
+
+```flat_terrain_elevation```: *default*: 0; Define elevation of the flat terrain [*optional*]
 
 ```building_percentile```: Percentile of building heights from the point cloud that is being used as building height
 

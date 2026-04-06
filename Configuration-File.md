@@ -98,6 +98,7 @@ This section of the documentation provides a walkthrough of the configuration fi
   "output_file_name":  "Mesh",
   "output_format":     "obj",
   "output_separately": true,
+  "output_buildings_separately": true, // Optional - output every building as a separate file
 
   "output_log": true,         // Optional, also outputs GeoJSON file of building polygons that couldn't be reconstructed
   "log_file":   "logFile.log" // Optional, defaults to 'log'
@@ -359,6 +360,7 @@ The following arguments can/should be used in case BPGs are chosen for domain si
   "output_file_name":  "Mesh",
   "output_format":     "obj",
   "output_separately": true,
+  "output_buildings_separately": true, // Optional - output every building as a separate file
 
   "output_log": true,       // Optional, also outputs GeoJSON file of building polygons that couldn't be reconstructed
   "log_file": "logFile.log" // Optional, defaults to 'log'
@@ -369,6 +371,8 @@ The following arguments can/should be used in case BPGs are chosen for domain si
 ```output_format```: "obj", "stl", or "cityjson"
 
 ```output_separately```: Defines whether features (buildings, terrain, surface layers) are being outputted as separate files (e.g. Mesh_Buildings.obj, Mesh_Terrain.obj, Mesh_Water.obj, etc.) or if they are being outputted as separate groups (OBJ) or solids (STL) in a single file.
+
+```output_buildings_separately```: Output every building as a separate file, using the combination of ```output_file_name``` and building ID for building file name [*optional*]
 
 ```output_log```: *default*: false; Flag that defines whether the log file is being outputted
 

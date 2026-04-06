@@ -21,6 +21,7 @@ This section of the documentation provides a walkthrough of the configuration fi
       "floor_attribute":  "num_floors",      // Optional - use number of floors for reconstruction
       "floor_height": 3,                     // Floor height, required if 'floor_attribute' is defined
       "height_attribute_advantage": false,   // In case height attribute takes precedence over other reconstruction from point cloud
+      "building_base_height_attribute": "building_base_height" // Optional - define building base above ground using value stored in polygons
       "avoid_bad_polys": false,              // Optional - ignore or try to reconstruct problematic (non-simple) polygons
       "refine": false                        // Optional - remesh isotropic surface 
     },
@@ -128,6 +129,7 @@ Accepted formats for point clouds are LAS/LAZ, PLY (both binary and ASCII) and X
       "floor_attribute":  "num_floors",      // Optional - use number of floors for reconstruction
       "floor_height": 3,                     // Floor height, required if 'floor_attribute' is defined
       "height_attribute_advantage": false,   // In case height attribute takes precedence over other reconstruction from point cloud
+      "building_base_height_attribute": "building_base_height" // Optional - define building base above ground using value stored in polygons
       "avoid_bad_polys": false,              // Optional - ignore or try to reconstruct problematic (non-simple) polygons
       "refine": false                        // Optional - refine surface
     },
@@ -158,13 +160,15 @@ Polygons are imported in GeoJSON format. Path to polygons is given relative to t
    
    
 The following options are used for reconstruction using height information stored in the polygon file. They are mandatory (height attribute or num floors + floor height) only if the buildings point cloud is missing:\
-```height_attribute```: Name of the height information stored in the polygon file for reconstruction
+```height_attribute```: Name of the height information stored in the polygon file for reconstruction [*optional*]
 
-```floor_attribute```:  Name of the parameter containing the number of floors
+```floor_attribute```:  Name of the parameter containing the number of floors [*optional*]
 
-```floor_height```: Floor height in m, required if *floor_attribute* is defined
+```floor_height```: Floor height in m, required if *floor_attribute* is defined [*optional*]
 
 ```height_attribute_advantage```: *default*: false; If true, reconstruction using attributes takes precedence
+
+```building_base_height_attribute```: Define building base above ground using value stored in polygons. Can be used to create underpasses [*optional*]
 
 ```avoid_bad_polys```: *default*: false; If true, non-[simple polygons](https://en.wikipedia.org/wiki/Simple_polygon) will not be imported. Otherwise, their import (and possible reconstruction) will be attempted. This could work, but it can also result in bad reconstructions and robustness issues
 
